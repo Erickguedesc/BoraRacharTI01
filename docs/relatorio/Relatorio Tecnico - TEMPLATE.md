@@ -1,21 +1,20 @@
 # Informações do Projeto
 `TÍTULO DO PROJETO`  
-
-......  COLOQUE AQUI O SEU TEXTO ......
+Bora Rachar
 
 `CURSO` 
+Engenharia de Software
 
-......  COLOQUE AQUI O SEU TEXTO ......
 
 ## Participantes
 
-......  COLOQUE AQUI O SEU TEXTO ......
+> Caio Gabriel de Lima Leal
+> Erick Guedes de Carvalho
+> Felipe Augusto Moreira Correa
+> Júlia Medeiros Silva
+> Luís Gustavo Oliveira Costa
+> Matheus Caetano Rocha
 
-> Inclua a lista dos membros da equipe com seus nomes completos.
->
-> Os membros do grupo são: 
-> - Fulano da Silva
-> - Ciclano Albuquerque
 
 # Estrutura do Documento
 
@@ -54,81 +53,57 @@
 
 # Introdução
 
+  Vivemos em uma era em que o tempo se tornou um recurso valioso e cada vez mais escasso. Em um mundo moderno impulsionado pela tecnologia, a busca pela otimização permeia todas as esferas de nossas vidas. No entanto, mesmo com os avanços tecnológicos que tornam quase tudo mais conveniente, ainda nos deparamos frequentemente com situações que não foram tão automatizadas e/ou otimizadas como poderiam - e um exemplo disso é a divisão de despesas em nossas atividades sociais.
+  Imaginemos a seguinte situação: um indivíduo está desfrutando de um momento com amigos, seja em um restaurante, durante uma viagem ou em qualquer evento social. No entanto, quando chega o momento de dividir a conta, a diversão é rapidamente obscurecida pela complexidade desse ato aparentemente simples. Quem consumiu o quê, quanto cada um deve contribuir e como calcular isso de maneira justa, eficiente e rápida são dúvidas e problemas que tal pessoa inevitavelmente enfrentará no processo de divisão das despesas, e que, muito provavelmente, todos também já experimentaram em algum momento ao longo de suas vidas.
+  A experiência de dividir despesas em grupo frequentemente é um processo ineficaz, desconfortável e, em última análise, pode prejudicar o prazer vivido nesses momentos. É exatamente nesse ponto que a tecnologia pode desempenhar um papel significativo: através do desenvolvimento de uma solução inovadora, podemos eliminar as complexidades e incertezas associadas à divisão de gastos, permitindo que as pessoas desfrutem de suas experiências sociais sem preocupações financeiras.
+  Este projeto tem como objetivo criar uma aplicação web que aborda esse exato desafio. A intenção é oferecer uma ferramenta que permita aos grupos compartilhar e calcular despesas de maneira eficiente, transparente e rápida. Ao automatizar cálculos, simplificar registros e facilitar os pagamentos entre os participantes, a solução visa otimizar esse aspecto da vida social, permitindo que as pessoas se concentrem no que realmente importa: compartilhar momentos significativos com amigos, familiares e colegas e se divertir sem preocupações. Ao longo deste documento, exploraremos detalhadamente a visão, os objetivos e as especificações deste projeto. Nossa intenção é criar uma aplicação que não apenas simplifique a divisão de despesas, mas também aprimore a qualidade das interações sociais. Conduziremos uma análise aprofundada das necessidades do usuário, delinearemos os requisitos e restrições técnicas e, finalmente, apresentaremos uma visão clara do caminho a ser seguido para levar o projeto ao sucesso.
+
+
 ## Problema
 
-......  COLOQUE AQUI O SEU TEXTO ......
+  Como mencionado na introdução, a divisão de despesas em grupo de eventos sociais é uma tarefa comumente realizada de forma manual, sujeita a erros e potencialmente inconveniente. O processo atual é moroso e frequentemente baseado na memória dos envolvidos e no uso de calculadoras, tornando-se uma tarefa que pode atrapalhar o que deveriam ser momentos só de diversão e descontração. Além disso, a falta de clareza na divisão das despesas pode levar a conflitos e desconfortos entre os participantes, prejudicando a experiência social como um todo.
 
-> Nesse momento você deve apresentar o problema que a sua aplicação deve
-> resolver. No entanto, não é a hora de comentar sobre a aplicação.
-> Descreva também o contexto em que essa aplicação será usada, se
-> houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de
-> fato existir, pois ainda não é a hora de apresentar requisitos
-> detalhados ou projetos.
->
-> Nesse momento, o grupo pode optar por fazer uso
-> de ferramentas como Design Thinking, que permite um olhar de ponta a
-> ponta para o problema.
->
-> **Links Úteis**:
-> - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-> - [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-> - [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
 
 ## Objetivos
 
-......  COLOQUE AQUI O SEU TEXTO ......
+### Objetivos gerais:
+> Automatizar o processo de divisão de despesas em grupo;
+> Simplificar o registro de despesas;
+> Facilitar os pagamentos entre os participantes.
 
-> Aqui você deve descrever os objetivos do trabalho indicando que o
-> objetivo geral é desenvolver um software para solucionar o problema
-> apresentado acima. Apresente também alguns (pelo menos 2) objetivos
-> específicos dependendo de onde você vai querer concentrar a sua
-> prática investigativa, ou como você vai aprofundar no seu trabalho.
-> 
-> **Links Úteis**:
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
+### Objetivos específicos:
+> Oferecer uma ferramenta que permita aos grupos compartilhar e calcular despesas de maneira eficiente, transparente e rápida;
+> Eliminar as complexidades e incertezas associadas à divisão de gastos;
+> Permitir que as pessoas desfrutem de suas experiências sociais sem preocupações financeiras.
+
 
 ## Justificativa
 
-......  COLOQUE AQUI O SEU TEXTO ......
+  Um dos papéis que o software e a tecnologia desempenham com maior proficiência é a automatização e a otimização de processos, principalmente tarefas repetitivas. Engenheiros de software frequentemente observam o mundo ao seu redor em busca de maneiras pelas quais a tecnologia pode melhorar situações e atividades cotidianas das pessoas. Este projeto surgiu da identificação de uma lacuna no processo de divisão de despesas em grupo. Após constatar que essa era uma dificuldade comum enfrentada por muitas pessoas, a equipe realizou entrevistas e pesquisas para confirmar a recorrência e o incômodo causado por essa situação. 
+  Em cima disso, uma pesquisa realizada pelo Instituto Locomotiva em 2022 com mais de 2000 pessoas apontou que 70% dos brasileiros gastam mais de R$ 100 por mês com atividades sociais. Desse total, 40% gastam entre R$ 100 e R$ 200, 25% gastam entre R$ 200 e R$ 500 e 5% gastam mais de R$ 500, sendo as atividades mais comuns:
 
-> Descreva a importância ou a motivação para trabalhar com esta aplicação
-> que você escolheu. Indique as razões pelas quais você escolheu seus
-> objetivos específicos ou as razões para aprofundar em certos aspectos
-> do software.
-> 
-> O grupo de trabalho pode fazer uso de questionários, entrevistas e
-> dados estatísticos, que podem ser apresentados, com o objetivo de
-> esclarecer detalhes do problema que será abordado pelo grupo.
->
-> **Links Úteis**:
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+> Sair para comer (53%);
+> Sair para beber (35%);
+> Ir ao cinema (29%);
+> Ir a shows ou eventos (25%);
+> Viajar (23%).
+
+  Esses dados demonstram que a divisão de despesas em grupo é uma atividade comum e envolve um volume significativo de dinheiro, reforçando a existência de um mercado e a relevância de um aplicativo que atue nesse contexto. Além disso, futuramente esses dados poderão ser utilizados também para implementar funcionalidades voltadas para nichos específicos - por exemplo, uma vez que a atividade mais comum (com uma margem significativa) é sair para comer, faria sentido que eventualmente os integrantes do projeto desenvolvessem funcionalidades integradas a bares, restaurantes, lanchonetes, etc.
+
 
 ## Público-Alvo
 
-......  COLOQUE AQUI O SEU TEXTO ......
+  O público-alvo ideal para esse projeto é composto por pessoas que gastam dinheiro com atividades sociais, seja em grupo ou com amigos e familiares. Isso inclui pessoas de todas as idades, mas com maior concentração entre jovens e adultos. Essa conclusão pode ser feita baseando-se no fato de que essas pessoas estão mais propensas a participar de atividades sociais e, portanto, a ter despesas a serem divididas. Além disso, são pessoas que estão mais familiarizadas com a tecnologia e que estão mais dispostas a usar aplicativos para facilitar suas vidas do que idosos por exemplo. Alguns públicos-alvos específicos que devem ser considerados são:
 
-> Descreva quem serão as pessoas que usarão a sua aplicação indicando os
-> diferentes perfis. O objetivo aqui não é definir quem serão os
-> clientes ou quais serão os papéis dos usuários na aplicação. A ideia
-> é, dentro do possível, conhecer um pouco mais sobre o perfil dos
-> usuários: conhecimentos prévios, relação com a tecnologia, relações
-> hierárquicas, etc.
->
-> Adicione informações sobre o público-alvo por meio de uma descrição
-> textual, ou diagramas de personas, mapa de stakeholders, ou como o
-> grupo achar mais conveniente.
-> 
-> **Links Úteis**:
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-> - [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
- 
+> Pessoas que saem para comer/beber em grupo recorrentemente;
+> Pessoas que viajam em grupo;
+> Pessoas que participam de atividades sociais corporativas;
+> Pessoas que moram em repúblicas ou casas compartilhadas.
+
+
 # Especificações do Projeto
 
-......  COLOQUE AQUI O SEU TEXTO ......
-
-> Apresente uma visão geral do que será abordado nesta parte do
-> documento, enumerando as técnicas e/ou ferramentas utilizadas para
-> realizar a especificações do projeto
+  As especificações do projeto representam a síntese de informações coletadas por meio de entrevistas, questionários e abordagens de design thinking, como mapas de possibilidades, mapas de stakeholders, elaboração de personas e histórias de usuários. Essas especificações detalhadas fornecem uma visão completa das necessidades, expectativas e funcionalidades essenciais que guiarão o desenvolvimento do projeto. Elas são a base sólida sobre a qual a solução será construída, garantindo que atenda com precisão aos requisitos dos usuários e aos objetivos do projeto.
 
 ## Personas e Mapas de Empatia
 
@@ -178,63 +153,52 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 > - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
 > - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
 
+
 ## Requisitos
 
-As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto.
+  Os requisitos são diretrizes essenciais que definem as funcionalidades e características de um projeto. Eles são fundamentais para orientar o desenvolvimento e garantir que a solução atenda às necessidades dos usuários e aos objetivos do projeto. Os requisitos funcionais e não-funcionais estão dispostos nas duas tabelas abaixo:
 
 ### Requisitos Funcionais
 
-|ID    | Descrição do Requisito  | Prioridade |
-|------|-----------------------------------------|----|
-|RF-001| Permitir que o usuário cadastre tarefas | ALTA | 
-|RF-002| Emitir um relatório de tarefas no mês   | MÉDIA |
+|   ID    | Descrição do Requisito                                | Prioridade |
+|---------|-------------------------------------------------------|------------|
+| RF-001  | Cadastro de usuário e de despesas                     | ALTA       |
+| RF-002  | Cálculo automático da divisão equitativa das despesas | ALTA       |
+| RF-003  | Registro de despesas associado a grupos específicos   | MÉDIA      |
+| RF-004  | Criação de grupos para compartilhar despesas          | MÉDIA      |
+| RF-005  | Histórico completo de despesas e pagamentos           | MÉDIA      |
+| RF-006  | Notificações para lembretes e atualizações            | BAIXA      |
+| RF-007  | Realização de pagamentos diretos entre usuários       | BAIXA      |
+| RF-008  | Geração de estatísticas e relatórios                  | BAIXA      |
 
+### Requisitos Não-Funcionais
 
-### Requisitos não Funcionais
-
-|ID     | Descrição do Requisito  |Prioridade |
-|-------|-------------------------|----|
-|RNF-001| O sistema deve ser responsivo para rodar em um dispositivos móvel | MÉDIA | 
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA | 
-
-> Com base nas Histórias de Usuário, enumere os requisitos da sua
-> solução. Classifique esses requisitos em dois grupos:
->
-> - [Requisitos Funcionais (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
->   correspondem a uma funcionalidade que deve estar presente na
->   plataforma (ex: cadastro de usuário).
->
-> - [Requisitos Não Funcionais (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
->   correspondem a uma característica técnica, seja de usabilidade,
->   desempenho, confiabilidade, segurança ou outro (ex: suporte a
->   dispositivos iOS e Android).
->
-> Lembre-se que cada requisito deve corresponder à uma e somente uma
-> característica alvo da sua solução. Além disso, certifique-se de que
-> todos os aspectos capturados nas Histórias de Usuário foram cobertos.
-> 
-> **Links Úteis**:
-> 
-> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
+|   ID    | Descrição do Requisito                                                                     | Prioridade |
+|---------|--------------------------------------------------------------------------------------------|------------|
+| RNF-001 | Postagem em um ambiente acessível publicamente na Internet (Repl.it, GitHub Pages, Heroku) | ALTA       |
+| RNF-002 | O site deverá ser responsivo                                                               | ALTA       |
+| RNF-003 | Segurança de dados com criptografia robusta                                                | ALTA       |
+| RNF-004 | Tempo de resposta rápido para uma experiência fluída                                       | ALTA       |
+| RNF-005 | Compatibilidade com os principais navegadores do mercado                                   | MÉDIA      |
+| RNF-006 | Interface de usuário intuitiva                                                             | MÉDIA      |
+| RNF-007 | Disponibilidade elevada (baixo tempo de inatividade)                                       | BAIXA      |
+| RNF-008 | Escalabilidade para acomodar mais usuários                                                 | BAIXA      |
+| RNF-009 | Adaptação a diferentes regiões e moedas                                                    | BAIXA      |
 
 
 ## Restrições
 
 O projeto está restrito pelos itens apresentados na tabela a seguir.
 
-|ID| Restrição                                             |
-|--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
+| ID     | Restrição |
+| ------ | --------------------------------------------------------------------------------------------- |
+| RE-01  | O prazo de desenvolvimento é fixo, e o projeto deve ser entregue até o final do semestre letivo (dezembro de 2023). |
+| RE-02  | A equipe de desenvolvimento está restrita a recursos internos da universidade, sem a possibilidade de contratar terceiros. |
+| RE-03  | A aplicação deve ser desenvolvida para funcionar em navegadores da web modernos, excluindo versões mais antigas que não sejam amplamente suportadas. |
+| RE-04  | O aplicativo deve atender a regulamentações de privacidade de dados e segurança de informações vigentes, seguindo todas as leis e regulamentos aplicáveis. |
+| RE-05  | Não será possível implementar um módulo de backend completo devido a restrições de recursos e tempo. Portanto, o aplicativo se restringirá às tecnologias básicas de web no frontend. |
 
-
-> Enumere as restrições à sua solução. Lembre-se de que as restrições
-> geralmente limitam a solução candidata.
-> 
-> **Links Úteis**:
-> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
+Essas restrições definem os limites e as condições dentro das quais o projeto deve ser executado, garantindo que o desenvolvimento seja controlado e cumpra as restrições definidas.
 
 
 # Projeto de Interface
@@ -465,11 +429,4 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 # Referências
 
-......  COLOQUE AQUI O SEU TEXTO ......
-
-> Inclua todas as referências (livros, artigos, sites, etc) utilizados
-> no desenvolvimento do trabalho.
-> 
-> **Links Úteis**:
-> - [Formato ABNT](https://www.normastecnicas.com/abnt/trabalhos-academicos/referencias/)
-> - [Referências Bibliográficas da ABNT](https://comunidade.rockcontent.com/referencia-bibliografica-abnt/)
+> Instituto Locomotiva. O consumo dos brasileiros em 2022. Instituto Locomotiva, 2022. Disponível em: https://ilocomotiva.com.br/wp-content/uploads/2023/01/O-consumo-dos-brasileiros-em-2022.pdf. Acesso em: 23 de setembro de 2023.
