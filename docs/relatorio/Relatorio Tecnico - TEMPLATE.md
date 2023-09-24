@@ -309,21 +309,19 @@ O repositório do projeto no GitHub, neste primeiro estágio, possui todos os se
 
  - "relatorio": A subpasta "relatorio" é destinada ao relatório técnico do projeto, que detalha todas as suas etapas, desde o 
    brainstorming inicial de ideias até o relatório técnico final do projeto.
-> 
-> O projeto segue a seguinte convenção para o nome de branchs:
-> 
-> - `master`: versão estável já testada do software
-> - `unstable`: versão já testada do software, porém instável
-> - `testing`: versão em testes do software
-> - `dev`: versão de desenvolvimento do software
-> 
-> Quanto à gerência de issues, o projeto adota a seguinte convenção para
-> etiquetas:
-> 
-> - `bugfix`: uma funcionalidade encontra-se com problemas
-> - `enhancement`: uma funcionalidade precisa ser melhorada
-> - `feature`: uma nova funcionalidade precisa ser introduzida
 
+O projeto segue a seguinte convenção para o nome de branchs:
+
+ - master: versão estável já testada do software
+ - unstable: versão já testada do software, porém instável
+ - testing: versão em testes do software
+ - dev: versão de desenvolvimento do software
+ - 
+Quanto à gerência de issues, o projeto adota a seguinte convenção para etiquetas:
+
+ - bugfix: uma funcionalidade encontra-se com problemas
+ - enhancement: uma funcionalidade precisa ser melhorada
+ - feature: uma nova funcionalidade precisa ser introduzida
 
 # **############## SPRINT 1 ACABA AQUI #############**
 
