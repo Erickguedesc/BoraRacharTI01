@@ -211,7 +211,8 @@ Essas restrições definem os limites e as condições dentro das quais o projet
   
   Na figura a seguir, apresentamos a interação do usuário no projeto, detalhando cada uma das telas e como acessá-las. As funcionalidades de cada tela serão descritas em detalhes no tópico de Wireframes. Para acessar o projeto interativo, visite: https://www.figma.com/proto/LXzQTbb5SivL6u0yssUJuf/Bora-Rachar?type=design&node-id=1-39&t=TZm1m9Z4NIOFOHNr-1&scaling=min-zoom&page-id=0%3A1&starting-point-node-id=1%3A39&mode=design.  
   
-![fluxo de usuário](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/48662b0e-e009-4897-8854-949f2f0cb0c9)  
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/585bba19-2e1b-42b3-bbcf-4f92579dad07)
+
   
   
 ## Wireframes  
@@ -295,19 +296,19 @@ Essas restrições definem os limites e as condições dentro das quais o projet
 |Protótipo Interativo | Figma | [https://figma.com/XXXXXXX](https://www.figma.com/file/LXzQTbb5SivL6u0yssUJuf/Bora-Rachar?type=design&node-id=0%3A1&mode=design&t=gUOSmqNnHepnn6rW-1) | 
 
 As ferramentas utilizadas no projeto foram selecionadas com base em pesquisas e recomendações. Por exemplo, a ferramenta utilizada na criação do protótipo interativo, o "Figma", foi escolhida após uma pesquisa para garantir o melhor resultado.
+
 Além das ferramentas citadas acima, também utilizamos outras ferramentas para auxílio, por exemplo o Microsoft Teams como ferramenta de comunicação durante as reuniões do grupo, o canva para auxílio na edição de imagens e criação de templates. 
 
 ## Controle de Versão
 
-......  COLOQUE AQUI O SEU TEXTO ......
+O repositório do projeto no GitHub, neste primeiro estágio, possui todos os seus arquivos localizados na pasta "docs". Esta pasta está subdividida em três subpastas a serem preenchidas:
 
-> Discuta como a configuração do projeto foi feita na ferramenta de
-> versionamento escolhida. Exponha como a gerência de tags, merges,
-> commits e branchs é realizada. Discuta como a gerência de issues foi
-> realizada.
-> A ferramenta de controle de versão adotada no projeto foi o
-> [Git](https://git-scm.com/), sendo que o [Github](https://github.com)
-> foi utilizado para hospedagem do repositório `upstream`.
+ - "apresentacao": Nesta subpasta, serão encontrados os slides e os PDFs utilizados na apresentação do projeto.
+
+ - "concepcao": Na subpasta "concepcao", estão armazenados o template do Miro do projeto e o link para o protótipo interativo.
+
+ - "relatorio": A subpasta "relatorio" é destinada ao relatório técnico do projeto, que detalha todas as suas etapas, desde o 
+   brainstorming inicial de ideias até o relatório técnico final do projeto.
 > 
 > O projeto segue a seguinte convenção para o nome de branchs:
 > 
@@ -322,15 +323,7 @@ Além das ferramentas citadas acima, também utilizamos outras ferramentas para 
 > - `bugfix`: uma funcionalidade encontra-se com problemas
 > - `enhancement`: uma funcionalidade precisa ser melhorada
 > - `feature`: uma nova funcionalidade precisa ser introduzida
->
-> **Links Úteis**:
-> - [Tutorial GitHub](https://guides.github.com/activities/hello-world/)
-> - [Git e Github](https://www.youtube.com/playlist?list=PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA)
-> - [5 Git Workflows & Branching Strategy to deliver better code](https://zepel.io/blog/5-git-workflows-to-improve-development/)
->
-> **Exemplo - GitHub Feature Branch Workflow**:
->
-> ![Exemplo de Wireframe](images/Github-Workflow.png)
+
 
 # **############## SPRINT 1 ACABA AQUI #############**
 
