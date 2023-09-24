@@ -93,7 +93,9 @@ Engenharia de Software
   
 ## Público-Alvo  
   
-  O público-alvo ideal para esse projeto é composto por pessoas que gastam dinheiro com atividades sociais, seja em grupo ou com amigos e familiares. Isso inclui pessoas de todas as idades, mas com maior concentração entre jovens e adultos. Essa conclusão pode ser feita baseando-se no fato de que essas pessoas estão mais propensas a participar de atividades sociais e, portanto, a ter despesas a serem divididas. Além disso, são pessoas que estão mais familiarizadas com a tecnologia e que estão mais dispostas a usar aplicativos para facilitar suas vidas do que idosos por exemplo. Alguns públicos-alvos específicos que devem ser considerados são:  
+  O público-alvo ideal para esse projeto é composto por pessoas que gastam dinheiro com atividades sociais em grupo, seja com amigos ou familiares. Isso inclui pessoas de todas as idades, mas com maior concentração entre jovens e adultos com poder aquisitivo de baixo a moderado.  
+  A escolha de jovens e adultos se baseia na maior participação dessas faixas etárias em atividades sociais em grupo, o que resulta em despesas compartilhadas mais frequentes. Além disso, essas faixas etárias geralmente estão mais familiarizadas com a tecnologia e são mais propensas a adotar aplicativos para simplificar a divisão de despesas. A inclusão de pessoas com poder aquisitivo de baixo a moderado se deve à sensibilidade financeira que geralmente acompanha esse grupo. Pessoas com recursos financeiros mais limitados tendem a estar mais preocupadas em garantir que as despesas sejam divididas de maneira justa e equitativa, enquanto pessoas com maior poder aquisitivo mais alto podem não se preocupar tanto com pequenas diferenças nas despesas.  
+  Alguns públicos-alvos específicos que devem ser considerados são:  
   
 > Pessoas que saem para comer/beber em grupo recorrentemente;  
 > Pessoas que viajam em grupo;  
@@ -159,6 +161,7 @@ Com base na análise das personas forma identificadas as seguintes histórias de
   
   Os requisitos são diretrizes essenciais que definem as funcionalidades e características de um projeto. Eles são fundamentais para orientar o desenvolvimento e garantir que a solução atenda às necessidades dos usuários e aos objetivos do projeto. Os requisitos funcionais e não-funcionais estão dispostos nas duas tabelas abaixo:  
   
+  
 ### Requisitos Funcionais  
   
 |   ID    | Descrição do Requisito                                | Prioridade |
@@ -171,6 +174,7 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | RF-006  | Notificações para lembretes e atualizações            | BAIXA      |
 | RF-007  | Realização de pagamentos diretos entre usuários       | BAIXA      |
 | RF-008  | Geração de estatísticas e relatórios                  | BAIXA      |
+  
   
 ### Requisitos Não-Funcionais  
   
@@ -212,8 +216,6 @@ Essas restrições definem os limites e as condições dentro das quais o projet
   Na figura a seguir, apresentamos a interação do usuário no projeto, detalhando cada uma das telas e como acessá-las. As funcionalidades de cada tela serão descritas em detalhes no tópico de Wireframes. Para acessar o projeto interativo, visite: https://www.figma.com/proto/LXzQTbb5SivL6u0yssUJuf/Bora-Rachar?type=design&node-id=1-39&t=TZm1m9Z4NIOFOHNr-1&scaling=min-zoom&page-id=0%3A1&starting-point-node-id=1%3A39&mode=design.  
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/faa26849-097c-4354-b71c-c10d9ad8da84)
-
-
   
   
 ## Wireframes  
@@ -225,22 +227,25 @@ Essas restrições definem os limites e as condições dentro das quais o projet
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/cdc147cd-c60d-44cd-b2bd-aceebee0cb7f)  
   
+  
 ## Página Inicial:  
   
   A tela inicial do projeto oferece ao usuário duas opções: ao clicar no botão central, ele será direcionado à tela de login. Caso o usuário ainda não tenha uma conta, ele poderá selecionar a opção "Criar conta". A segunda opção apresentada na tela inicial é o botão de menu, localizado no canto superior direito da página.  
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/5b70eb32-5557-4aaf-9e78-6eec9477f535)  
   
+  
 ## Menu:  
   
   Ao clicar no botão de menu, o usuário é direcionado a uma tela que apresenta quatro opções:  
   
- - Opção "Home", que o leva de volta à página inicial do projeto.  
- - Opção "Conta", que permite que o usuário visualize os dados cadastrados ao criar sua conta no projeto.  
- - Opção "Histórico", que exibe as divisões anteriores realizadas pelo usuário no sistema.  
- - Opção "Nova divisão", que leva o usuário a uma nova tela onde ele poderá preencher os valores gastos e a quantidade de pessoas envolvidas na nova divisão.  
+> Opção "Home", que o leva de volta à página inicial do projeto.  
+> Opção "Conta", que permite que o usuário visualize os dados cadastrados ao criar sua conta no projeto.  
+> Opção "Histórico", que exibe as divisões anteriores realizadas pelo usuário no sistema.  
+> Opção "Nova divisão", que leva o usuário a uma nova tela onde ele poderá preencher os valores gastos e a quantidade de pessoas envolvidas na nova divisão.  
   
    ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/97b73860-367c-458e-8c13-1770bd5a425d)  
+  
   
 ## Login:
   
@@ -248,11 +253,13 @@ Essas restrições definem os limites e as condições dentro das quais o projet
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/0c34a72d-51ae-4641-aa23-044125263eba)  
   
+  
 ## Criar conta:  
   
   Caso o usuário ainda não tenha uma conta, na tela de login, ele terá a opção "Criar conta", que o levará a uma tela onde poderá preencher seus dados de nome de usuário, email e senha.  
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/6d56577a-c37b-46be-ba33-6b237b5dcf33)  
+  
   
 ## Histórico e nova divisão:  
   
@@ -260,11 +267,13 @@ Essas restrições definem os limites e as condições dentro das quais o projet
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/7eadbabc-115d-4755-90a6-9f791052b084)  
   
+  
 ## Comanda geral:  
   
   Na tela de comanda geral, o usuário verá a quantidade de pessoas envolvidas na divisão, com a opção de adicionar novos participantes. Além disso, serão listados os gastos coletivos, como taxa de serviço cobrada pelo restaurante ou produtos consumidos em conjunto, com a possibilidade de adicionar mais itens.  
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/05fed829-ba6d-4941-9076-7d0b5c66eaa1)  
+  
   
 ## Comanda individual:  
   
@@ -273,20 +282,22 @@ Essas restrições definem os limites e as condições dentro das quais o projet
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/235d37fd-77aa-4f44-bce4-3986b4685818)  
   
   
-# Metodologia
-
+# Metodologia  
+  
   Durante as primeiras reuniões do grupo, decidimos inicialmente focar no preenchimento e finalização dos quadros no Miro da equipe. Isso nos permitiu listar todas as ideias, facilitando a decisão sobre quais deveriam ser implementadas na primeira versão do protótipo, quais deveriam ser guardadas para versões futuras e quais deveriam ser descartadas. Além disso, o Miro nos auxiliou a compreender o problema a ser solucionado e a encontrar maneiras de facilitar a vida dos usuários em relação a esse problema.  
   Após listar as ideias dos membros do grupo e compreender o problema a ser resolvido, passamos para a fase de divisão de tarefas no grupo.  
+  
   
 ## Divisão de papéis  
   
   Entre os integrantes do grupo, definimos a seguinte divisão de papéis:  
   
- - Caio Lima e Matheus Caetano foram responsáveis pela documentação técnica do projeto.  
- - Erick Guedes e Felipe Augusto ficaram encarregados da organização do Miro do projeto e da criação de personas.  
- - Júlia Medeiros e Luís Gustavo foram responsáveis pela elaboração e criação da interface do projeto.  
+> Caio Lima e Matheus Caetano foram responsáveis pela documentação técnica do projeto.  
+> Erick Guedes e Felipe Augusto ficaram encarregados da organização do Miro do projeto e da criação de personas.  
+> Júlia Medeiros e Luís Gustavo foram responsáveis pela elaboração e criação da interface do projeto.  
   
   Apesar da divisão de papéis, optamos por trabalhar com apoio mútuo entre os membros do grupo em todas as etapas do projeto.  
+  
   
 ## Ferramentas
 
@@ -295,35 +306,33 @@ Essas restrições definem os limites e as condições dentro das quais o projet
 |Processo de Design Thinkgin  | Miro | [ https://miro.com/XXXXXXX](https://miro.com/app/board/uXjVMj0ughU=/?share_link_id=153669332049 ) | 
 |Repositório de código | GitHub | [https://github.com/XXXXXXX](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/blob/master/docs/relatorio/Relatorio%20Tecnico%20-%20TEMPLATE.md ) | 
 |Protótipo Interativo | Figma | [https://figma.com/XXXXXXX](https://www.figma.com/file/LXzQTbb5SivL6u0yssUJuf/Bora-Rachar?type=design&node-id=0%3A1&mode=design&t=gUOSmqNnHepnn6rW-1) | 
-
-As ferramentas utilizadas no projeto foram selecionadas com base em pesquisas e recomendações. Por exemplo, a ferramenta utilizada na criação do protótipo interativo, o "Figma", foi escolhida após uma pesquisa para garantir o melhor resultado.
-
-Além das ferramentas citadas acima, também utilizamos outras ferramentas para auxílio, por exemplo o Microsoft Teams como ferramenta de comunicação durante as reuniões do grupo, o canva para auxílio na edição de imagens e criação de templates. 
-
-## Controle de Versão
-
-O repositório do projeto no GitHub, neste primeiro estágio, possui todos os seus arquivos localizados na pasta "docs". Esta pasta está subdividida em três subpastas a serem preenchidas:
-
- - "apresentacao": Nesta subpasta, serão encontrados os slides e os PDFs utilizados na apresentação do projeto.
-
- - "concepcao": Na subpasta "concepcao", estão armazenados o template do Miro do projeto e o link para o protótipo interativo.
-
- - "relatorio": A subpasta "relatorio" é destinada ao relatório técnico do projeto, que detalha todas as suas etapas, desde o 
-   brainstorming inicial de ideias até o relatório técnico final do projeto.
-
-O projeto segue a seguinte convenção para o nome de branchs:
-
- - master: versão estável já testada do software
- - unstable: versão já testada do software, porém instável
- - testing: versão em testes do software
- - dev: versão de desenvolvimento do software
- - 
-Quanto à gerência de issues, o projeto adota a seguinte convenção para etiquetas:
-
- - bugfix: uma funcionalidade encontra-se com problemas
- - enhancement: uma funcionalidade precisa ser melhorada
- - feature: uma nova funcionalidade precisa ser introduzida
-
+  
+  As ferramentas utilizadas no projeto foram selecionadas com base em pesquisas e recomendações. Por exemplo, a ferramenta utilizada na criação do protótipo interativo, o "Figma", foi escolhida após uma pesquisa para garantir o melhor resultado.  
+  
+  Além das ferramentas citadas acima, também utilizamos outras ferramentas para auxílio, por exemplo o Microsoft Teams como ferramenta de comunicação durante as reuniões do grupo, o canva para auxílio na edição de imagens e criação de templates.  
+  
+  
+## Controle de Versão  
+  
+O repositório do projeto no GitHub, neste primeiro estágio, possui todos os seus arquivos localizados na pasta "docs". Esta pasta está subdividida em três subpastas a serem preenchidas:  
+  
+> "apresentacao": Nesta subpasta, serão encontrados os slides e os PDFs utilizados na apresentação do projeto.  
+> "concepcao": Na subpasta "concepcao", estão armazenados o template do Miro do projeto e o link para o protótipo interativo.  
+> "relatorio": A subpasta "relatorio" é destinada ao relatório técnico do projeto, que detalha todas as suas etapas, desde o brainstorming inicial de ideias até o relatório técnico final do projeto.  
+  
+O projeto segue a seguinte convenção para o nome de branchs:  
+  
+> master: versão estável já testada do software
+> unstable: versão já testada do software, porém instável
+> testing: versão em testes do software
+> dev: versão de desenvolvimento do software
+  
+Quanto à gerência de issues, o projeto adota a seguinte convenção para etiquetas:  
+  
+> bugfix: uma funcionalidade encontra-se com problemas  
+> enhancement: uma funcionalidade precisa ser melhorada  
+> feature: uma nova funcionalidade precisa ser introduzida  
+  
 # **############## SPRINT 1 ACABA AQUI #############**
 
 
