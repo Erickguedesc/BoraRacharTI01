@@ -293,37 +293,15 @@ Apesar da divisão de papéis, optamos por trabalhar com apoio mútuo entre os m
 
 ## Ferramentas
 
-......  COLOQUE AQUI O SEU TEXTO - SIGA O EXEMPLO DA TABELA ABAIXO  ......
 
 | Ambiente  | Plataforma              |Link de Acesso |
 |-----------|-------------------------|---------------|
-|Processo de Design Thinkgin  | Miro |  https://miro.com/XXXXXXX | 
-|Repositório de código | GitHub | https://github.com/XXXXXXX | 
-|Hospedagem do site | Heroku |  https://XXXXXXX.herokuapp.com | 
-|Protótipo Interativo | MavelApp ou Figma | https://figma.com/XXXXXXX | 
+|Processo de Design Thinkgin  | Miro | [ https://miro.com/XXXXXXX](https://miro.com/app/board/uXjVMj0ughU=/?share_link_id=153669332049 ) | 
+|Repositório de código | GitHub | [https://github.com/XXXXXXX](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/blob/master/docs/relatorio/Relatorio%20Tecnico%20-%20TEMPLATE.md ) | 
+|Protótipo Interativo | Figma | [https://figma.com/XXXXXXX](https://www.figma.com/file/LXzQTbb5SivL6u0yssUJuf/Bora-Rachar?type=design&node-id=0%3A1&mode=design&t=gUOSmqNnHepnn6rW-1) | 
 
->
-> Liste as ferramentas empregadas no desenvolvimento do
-> projeto, justificando a escolha delas, sempre que possível.
-> 
-> As ferramentas empregadas no projeto são:
-> 
-> - Editor de código.
-> - Ferramentas de comunicação
-> - Ferramentas de diagramação
-> - Plataforma de hospedagem
-> 
-> O editor de código foi escolhido porque ele possui uma integração com o
-> sistema de versão. As ferramentas de comunicação utilizadas possuem
-> integração semelhante e por isso foram selecionadas. Por fim, para criar
-> diagramas utilizamos essa ferramenta por melhor captar as
-> necessidades da nossa solução.
-> 
-> **Links Úteis - Hospedagem**:
-> - [Getting Started with Heroku](https://devcenter.heroku.com/start)
-> - [Crie seu Site com o HostGator](https://www.hostgator.com.br/como-publicar-seu-site)
-> - [GoDady](https://br.godaddy.com/how-to)
-> - [GitHub Pages](https://pages.github.com/)
+As ferramentas utilizadas no projeto foram selecionadas com base em pesquisas e recomendações. Por exemplo, a ferramenta utilizada na criação do protótipo interativo, o "Figma", foi escolhida após uma pesquisa para garantir o melhor resultado.
+Além das ferramentas citadas acima, também utilizamos outras ferramentas para auxílio, por exemplo o Microsoft Teams como ferramenta de comunicação durante as reuniões do grupo, o canva para auxílio na edição de imagens e criação de templates. 
 
 ## Controle de Versão
 
