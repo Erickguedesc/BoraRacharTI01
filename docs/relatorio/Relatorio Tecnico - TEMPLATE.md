@@ -203,12 +203,8 @@ Essas restrições definem os limites e as condições dentro das quais o projet
 
 # Projeto de Interface
 
-......  COLOQUE AQUI O SEU TEXTO DE INTRODUÇÃO ......
+Neste primeiro estágio de desenvolvimento e criação de um protótipo para nosso projeto, entre as diversas ideias discutidas pela equipe durante as reuniões semanais de brainstorming, chegamos à ideia final de que a primeira versão do projeto seria simplificada para facilitar a familiarização dos clientes. O objetivo é oferecer um aplicativo de fácil utilização para a divisão de despesas ao final de um encontro ou viagem, introduzindo novas ideias e funções mais complexas nas futuras versões do projeto.
 
-> Apresente as principais interfaces da solução. Discuta como 
-> foram elaboradas de forma a atender os requisitos funcionais, não
-> funcionais e histórias de usuário abordados nas [Especificações do
-> Projeto](#especificações-do-projeto).
 
 ## User Flow
 
