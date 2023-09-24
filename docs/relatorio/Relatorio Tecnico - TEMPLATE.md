@@ -211,7 +211,8 @@ Essas restrições definem os limites e as condições dentro das quais o projet
   
   Na figura a seguir, apresentamos a interação do usuário no projeto, detalhando cada uma das telas e como acessá-las. As funcionalidades de cada tela serão descritas em detalhes no tópico de Wireframes. Para acessar o projeto interativo, visite: https://www.figma.com/proto/LXzQTbb5SivL6u0yssUJuf/Bora-Rachar?type=design&node-id=1-39&t=TZm1m9Z4NIOFOHNr-1&scaling=min-zoom&page-id=0%3A1&starting-point-node-id=1%3A39&mode=design.  
   
-![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/585bba19-2e1b-42b3-bbcf-4f92579dad07)
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/faa26849-097c-4354-b71c-c10d9ad8da84)
+
 
   
   
@@ -224,13 +225,13 @@ Essas restrições definem os limites e as condições dentro das quais o projet
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/cdc147cd-c60d-44cd-b2bd-aceebee0cb7f)  
   
-### Página Inicial:  
+## Página Inicial:  
   
   A tela inicial do projeto oferece ao usuário duas opções: ao clicar no botão central, ele será direcionado à tela de login. Caso o usuário ainda não tenha uma conta, ele poderá selecionar a opção "Criar conta". A segunda opção apresentada na tela inicial é o botão de menu, localizado no canto superior direito da página.  
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/5b70eb32-5557-4aaf-9e78-6eec9477f535)  
   
-### Menu:  
+## Menu:  
   
   Ao clicar no botão de menu, o usuário é direcionado a uma tela que apresenta quatro opções:  
   
@@ -241,31 +242,31 @@ Essas restrições definem os limites e as condições dentro das quais o projet
   
    ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/97b73860-367c-458e-8c13-1770bd5a425d)  
   
-###Login:
+## Login:
   
   Na tela de página inicial, ao clicar no botão principal, o usuário é direcionado a uma tela de login onde deve inserir seu email e senha cadastrados durante a criação da conta.  
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/0c34a72d-51ae-4641-aa23-044125263eba)  
   
-###Criar conta:  
+## Criar conta:  
   
   Caso o usuário ainda não tenha uma conta, na tela de login, ele terá a opção "Criar conta", que o levará a uma tela onde poderá preencher seus dados de nome de usuário, email e senha.  
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/6d56577a-c37b-46be-ba33-6b237b5dcf33)  
   
-### Histórico e nova divisão:  
+## Histórico e nova divisão:  
   
   Após fazer login ou criar uma conta, a próxima tela apresentada ao usuário permitirá que ele visualize seu histórico de divisões feitas no sistema ou inicie uma nova divisão.  
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/7eadbabc-115d-4755-90a6-9f791052b084)  
   
-### Comanda geral:  
+## Comanda geral:  
   
   Na tela de comanda geral, o usuário verá a quantidade de pessoas envolvidas na divisão, com a opção de adicionar novos participantes. Além disso, serão listados os gastos coletivos, como taxa de serviço cobrada pelo restaurante ou produtos consumidos em conjunto, com a possibilidade de adicionar mais itens.  
   
 ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/05fed829-ba6d-4941-9076-7d0b5c66eaa1)  
   
-### Comanda individual:  
+## Comanda individual:  
   
   Ao clicar em um participante da lista na tela de comanda geral, o usuário será direcionado à tela de comanda individual, que mostrará detalhadamente os gastos do participante selecionado, bem como a opção de adicionar itens, atribuindo o valor do item apenas à pessoa selecionada dessa vez.  
   
