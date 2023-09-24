@@ -277,23 +277,9 @@ Ao clicar em um participante da lista na tela de comanda geral, o usuário será
 
 # Metodologia
 
-......  COLOQUE AQUI O SEU TEXTO ......
+Durante as primeiras reuniões do grupo, decidimos inicialmente focar no preenchimento e finalização dos quadros no Miro da equipe. Isso nos permitiu listar todas as ideias, facilitando a decisão sobre quais deveriam ser implementadas na primeira versão do protótipo, quais deveriam ser guardadas para versões futuras e quais deveriam ser descartadas. Além disso, o Miro nos auxiliou a compreender o problema a ser solucionado e a encontrar maneiras de facilitar a vida dos usuários em relação a esse problema.
 
-> Nesta parte do documento, você deve apresentar a metodologia 
-> adotada pelo grupo, descrevendo o processo de trabalho baseado nas metodologias ágeis, 
-> a divisão de papéis e tarefas, as ferramentas empregadas e como foi realizada a
-> gestão de configuração do projeto via GitHub.
->
-> Coloque detalhes sobre o processo de Design Thinking e a implementação do Framework Scrum seguido
-> pelo grupo. O grupo poderá fazer uso de ferramentas on-line para acompanhar
-> o andamento do projeto, a execução das tarefas e o status de desenvolvimento
-> da solução.
-> 
-> **Links Úteis**:
-> - [Tutorial Trello](https://trello.com/b/8AygzjUA/tutorial-trello)
-> - [Gestão ágil de projetos com o Trello](https://www.youtube.com/watch?v=1o9BOMAKBRE)
-> - [Gerência de projetos - Trello com Scrum](https://www.youtube.com/watch?v=DHLA8X_ujwo)
-> - [Tutorial Slack](https://slack.com/intl/en-br/)
+Após listar as ideias dos membros do grupo e compreender o problema a ser resolvido, passamos para a fase de divisão de tarefas no grupo.
 
 ## Divisão de Papéis
 
