@@ -288,6 +288,7 @@ Entre os integrantes do grupo, definimos a seguinte divisão de papéis:
  - Caio Lima e Matheus Caetano foram responsáveis pela documentação técnica do projeto.
  - Erick Guedes e Felipe Augusto ficaram encarregados da organização do Miro do projeto e da criação de personas.
  - Júlia Medeiros e Luís Gustavo foram responsáveis pela elaboração e criação da interface do projeto.
+
 Apesar da divisão de papéis, optamos por trabalhar com apoio mútuo entre os membros do grupo em todas as etapas do projeto.
 
 ## Ferramentas
