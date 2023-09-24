@@ -215,22 +215,64 @@ Na figura a seguir, apresentamos a interação do usuário no projeto, detalhand
 
 ## Wireframes
 
-......  INCLUA AQUI OS WIREFRAMES DAS TELAS DA APLICAÇÃO COM UM BREVE DESCRITIVO ......
+De acordo com o quadro de interação do projeto apresentado anteriormente, as telas do sistema serão explicadas detalhadamente nas seções a seguir. Todas as telas principais do projeto seguem uma estrutura padrão, conforme mostrado na imagem, dividindo-se em três partes:
+ - Cabeçalho/Header: Nesta área da tela, será exibida a logo do projeto que servirá também como botão interativo disfarçado, que ao ser 
+   clicado na logo, levará o usuário de volta à tela inicial do sistema, e também o botão de menu.
 
-> Wireframes são protótipos das telas da aplicação usados em design de interface para sugerir a
-> estrutura de um site web e seu relacionamentos entre suas
-> páginas. Um wireframe web é uma ilustração semelhante ao
-> layout de elementos fundamentais na interface.
-> 
-> **Links Úteis**:
-> - [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-> - [Figma](https://www.figma.com/)
-> - [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-> - [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
-> 
-> **Exemplo**:
-> 
-> ![Exemplo de Wireframe](images/wireframe-example.png)
+ - Conteúdo principal/Main: Aqui, serão apresentadas todas as informações essenciais para o bom uso do sistema.
+
+ - Rodapé da Página/Footer: Nesta seção, serão listados os termos e licenças do sistema, disponíveis para os usuários que desejarem         obter mais informações sobre o projeto e o controle do uso de suas informações fornecidas ao sistema.
+
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/cdc147cd-c60d-44cd-b2bd-aceebee0cb7f)
+
+# Tela - Página Inicial:
+
+A tela inicial do projeto oferece ao usuário duas opções: ao clicar no botão central, ele será direcionado à tela de login. Caso o usuário ainda não tenha uma conta, ele poderá selecionar a opção "Criar conta". A segunda opção apresentada na tela inicial é o botão de menu, localizado no canto superior direito da página.
+
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/5b70eb32-5557-4aaf-9e78-6eec9477f535)
+
+# Tela - Menu:
+
+Ao clicar no botão de menu, o usuário é direcionado a uma tela que apresenta quatro opções:
+
+ - Opção "Home", que o leva de volta à página inicial do projeto.
+ - Opção "Conta", que permite que o usuário visualize os dados cadastrados ao criar sua conta no projeto.
+ - Opção "Histórico", que exibe as divisões anteriores realizadas pelo usuário no sistema.
+ - Opção "Nova divisão", que leva o usuário a uma nova tela onde ele poderá preencher os valores gastos e a quantidade de pessoas     
+   envolvidas na nova divisão.
+
+   ![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/97b73860-367c-458e-8c13-1770bd5a425d)
+
+# Tela - Login:
+
+Na tela de página inicial, ao clicar no botão principal, o usuário é direcionado a uma tela de login onde deve inserir seu email e senha cadastrados durante a criação da conta.
+
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/0c34a72d-51ae-4641-aa23-044125263eba)
+
+# Tela - Criar conta:
+
+Caso o usuário ainda não tenha uma conta, na tela de login, ele terá a opção "Criar conta", que o levará a uma tela onde poderá preencher seus dados de nome de usuário, email e senha.
+
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/6d56577a-c37b-46be-ba33-6b237b5dcf33)
+
+# Tela - Histórico e Nova divisão:
+
+Após fazer login ou criar uma conta, a próxima tela apresentada ao usuário permitirá que ele visualize seu histórico de divisões feitas no sistema ou inicie uma nova divisão.
+
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/7eadbabc-115d-4755-90a6-9f791052b084)
+
+# Tela - Comanda geral:
+
+Na tela de comanda geral, o usuário verá a quantidade de pessoas envolvidas na divisão, com a opção de adicionar novos participantes. Além disso, serão listados os gastos coletivos, como taxa de serviço cobrada pelo restaurante ou produtos consumidos em conjunto, com a possibilidade de adicionar mais itens.
+
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/05fed829-ba6d-4941-9076-7d0b5c66eaa1)
+
+# Tela - Comanda individual:
+
+Ao clicar em um participante da lista na tela de comanda geral, o usuário será direcionado à tela de comanda individual, que mostrará detalhadamente os gastos do participante selecionado, bem como a opção de adicionar itens, atribuindo o valor do item apenas à pessoa selecionada dessa vez.
+
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/235d37fd-77aa-4f44-bce4-3986b4685818)
+
 
 
 # Metodologia
