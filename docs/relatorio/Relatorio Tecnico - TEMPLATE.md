@@ -124,23 +124,43 @@ Engenharia de Software
 
 ## Histórias de Usuários
 
-Com base na análise das personas forma identificadas as seguintes histórias de usuários:
+Com base na análise das personas formam identificadas as seguintes histórias de usuários:
 
-|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
-|--------------------|------------------------------------|----------------------------------------|
-|Usuário do sistema  | Registrar minhas tarefas           | Não esquecer de fazê-las               |
-|Administrador       | Alterar permissões                 | Permitir que possam administrar contas |
+### João Personaço
+João Personaço e seus amigos decidiram sair para jantar em um restaurante chique para comemorar um aniversário. Depois de uma refeição deliciosa, chegou a hora de pagar a conta. Mariana estava convencida de que todos deveriam dividir igualmente, enquanto João e Carla consumiam menos. Lucas, que tinha escolhido o vinho mais caro da lista, ficou preocupado com a conta final. A discussão ficou acalorada, e eles acabaram calculando minuciosamente cada item para chegar a uma divisão justa, o que levou muito tempo, todo esse transtorno poderia ter sido evitado com uma simples divisão de comandas entre os participantes.
+ - Desejo: Separar a comanda individual
+ - Porque: Tomar ciência do consumo individual de cada um para chegar a uma conclusão justa de forma mais eficaz
+ - Motivação: tornar os eventos entre amigos mais leves e menos caóticos na divisão de contas
+ - Frustações: Desavenças desnecessárias entre amigos
 
-> Apresente aqui as histórias de usuário que são relevantes para o
-> projeto de sua solução. As Histórias de Usuário consistem em uma
-> ferramenta poderosa para a compreensão e elicitação dos requisitos
-> funcionais e não funcionais da sua aplicação. Se possível, agrupe as
-> histórias de usuário por contexto, para facilitar consultas
-> recorrentes à essa parte do documento.
->
-> **Links Úteis**:
-> - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-> - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
+### Maria Carolina
+Maria Carolina, Pedro, Sofia, e Rafael trazem ingressos para um festival de música da cidade onde moram. Durante o evento, Sofia e Pedro decidiram comprar camisetas do festival, sem que os outros estivessem a par dessa decisão. Quando chegou a hora de dividir os custos do ingresso e das camisetas, Rafael e Maria ficaram chateados, alegando que não deveriam ter que pagar por itens que não queriam. A discussão contínua até que eles concordaram em dividir apenas os custos dos ingressos.
+ - Desejo: Que todos fossem cientes, simultaneamente do que estava sendo comprado
+ - Porque: Para que todos dividissem e pagassem sabendo o que estavam pagando
+ - Motivação: Tornar a divisão de contas mais transparente
+ - Frustração: Duas pessoas quase foram lesadas financeiramente por coisas que não compraram devido a falta de transparência
+
+### Pedro
+Três amigos, André, Carla e Pedro, planejaram uma viagem de fim de semana para a praia. André sugeriu que eles alugassem uma casa para ficar, enquanto Carla e Pedro preferiam acampar para economizar dinheiro. Quando voltaram, começou uma discussão sobre como dividir os custos da viagem. André alegou que a casa era mais cara e queria uma divisão proporcional, enquanto Carla e Pedro insistiam em dividir igualmente. A discussão sobre a divisão dos gastos quase arruinou a amizade deles.
+ - Desejo: que os gastos fossem divididos de forma proporcional
+ - Porque: para que ficasse mais justo para com as pessoas que contribuíram mais ao evento
+ - Motivação: A discussão que, por um desentendimento financeiro acarretou no quase fim de uma amizade
+ - Frustração: A injusta divisão
+
+### Fernanda 
+Fernanda queria dar uma festa surpresa de despedida, para o aniversário de seu amigo Marcos. Ela gastou tempo e dinheiro preparando a festa, comprando decorações, bolos e presentes. Quando chegou a hora de cobrar os amigos pelos custos da festa, houve discórdias. Alguns questionaram que Clara estava sendo muito exigente e que ela deveria arcar com os custos sozinha, enquanto outros estavam querendo contribuir. A amizade de Clara com alguns dos amigos ficou abalada após uma discussão. 
+ - Desejo: Fazer uma festa legal para um amigo com a contribuição de todos
+ - Porque: Somos amigos a muito tempo e achei que todos estivessem de acordo em contribuir
+ - Motivação: Fazer uma festa surpresa para um amigo
+ - Frustração: transparecer os custos da festa para todos
+
+### Maria Santos
+
+Em um evento social comum, um grupo animado de amigos decidiu sair para comemorar a vaga de emprego que Maria Santos acabara de conseguir, nisso todos foram servidos com diversas refeições durante aquela noite. No entanto, Lucas, que tinha um apetite voraz, havia pedido uma pizza grande para si mesmo, estava preocupado com a ideia de pagar a mesma quantia que os outros, que tinham comido menos. Ele queria que cada um pagasse sua parte justa, com base no que havia consumido. Todos concordaram que a ideia era muito boa, mas não haviam separado comandas individuais para organizar e gerir os custos de cada um na mesa.
+ - Desejo: estabelecer uma comanda individual
+ - Porque: Para organizar e gerir melhor os custos de cada um na mesa
+ - Motivação: A falta de proporcionalidade entre o que eles comeram e o que iriam pagar caso dividissem igualmente
+ - Frustração: A falta de praticidade da divisão e a dificuldade da gestão dos gastos
 
 
 ## Requisitos  
