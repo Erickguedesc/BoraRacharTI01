@@ -328,10 +328,10 @@ O repositório do projeto no GitHub, neste primeiro estágio, possui todos os se
   
 O projeto segue a seguinte convenção para o nome de branchs:  
   
-> master: versão estável já testada do software
-> unstable: versão já testada do software, porém instável
-> testing: versão em testes do software
-> dev: versão de desenvolvimento do software
+> "master": versão estável já testada do software  
+> "unstable": versão já testada do software, porém instável  
+> "testing": versão em testes do software  
+> "dev": versão de desenvolvimento do software  
   
 Quanto à gerência de issues, o projeto adota a seguinte convenção para etiquetas:  
   
