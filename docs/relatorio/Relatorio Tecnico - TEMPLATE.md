@@ -88,13 +88,13 @@ Engenharia de Software
 > Ir a shows ou eventos (25%);  
 > Viajar (23%).  
   
-  Esses dados demonstram que a divisão de despesas em grupo é uma atividade comum e envolve um volume significativo de dinheiro, reforçando a existência de um mercado e a relevância de um aplicativo que atue nesse contexto. Além disso, futuramente esses dados poderão ser utilizados também para implementar funcionalidades voltadas para nichos específicos - por exemplo, uma vez que a atividade mais comum (com uma margem significativa) é sair para comer, faria sentido que eventualmente os integrantes do projeto desenvolvessem funcionalidades integradas a bares, restaurantes, lanchonetes, etc.  
+  Esses dados demonstram que a divisão de despesas em grupo é uma atividade comum e envolve um volume significativo de dinheiro, reforçando a existência de um mercado e a relevância de um site que atue nesse contexto. Além disso, futuramente esses dados poderão ser utilizados também para implementar funcionalidades voltadas para nichos específicos - por exemplo, uma vez que a atividade mais comum (com uma margem significativa) é sair para comer, faria sentido que eventualmente os integrantes do projeto desenvolvessem funcionalidades integradas a bares, restaurantes, lanchonetes, etc.  
   
   
 ## Público-Alvo  
   
   O público-alvo ideal para esse projeto é composto por pessoas que gastam dinheiro com atividades sociais em grupo, seja com amigos ou familiares. Isso inclui pessoas de todas as idades, mas com maior concentração entre jovens e adultos com poder aquisitivo de baixo a moderado.  
-  A escolha de jovens e adultos se baseia na maior participação dessas faixas etárias em atividades sociais em grupo, o que resulta em despesas compartilhadas mais frequentes. Além disso, essas faixas etárias geralmente estão mais familiarizadas com a tecnologia e são mais propensas a adotar aplicativos para simplificar a divisão de despesas. A inclusão de pessoas com poder aquisitivo de baixo a moderado se deve à sensibilidade financeira que geralmente acompanha esse grupo. Pessoas com recursos financeiros mais limitados tendem a estar mais preocupadas em garantir que as despesas sejam divididas de maneira justa e equitativa, enquanto pessoas com maior poder aquisitivo mais alto podem não se preocupar tanto com pequenas diferenças nas despesas.  
+  A escolha de jovens e adultos se baseia na maior participação dessas faixas etárias em atividades sociais em grupo, o que resulta em despesas compartilhadas mais frequentes. Além disso, essas faixas etárias geralmente estão mais familiarizadas com a tecnologia e são mais propensas a adotar aplicações para simplificar a divisão de despesas. A inclusão de pessoas com poder aquisitivo de baixo a moderado se deve à sensibilidade financeira que geralmente acompanha esse grupo. Pessoas com recursos financeiros mais limitados tendem a estar mais preocupadas em garantir que as despesas sejam divididas de maneira justa e equitativa, enquanto pessoas com maior poder aquisitivo mais alto podem não se preocupar tanto com pequenas diferenças nas despesas.  
   Alguns públicos-alvos específicos que devem ser considerados são:  
   
 > Pessoas que saem para comer/beber em grupo recorrentemente;  
@@ -206,15 +206,15 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 | RE-01  | O prazo de desenvolvimento é fixo, e o projeto deve ser entregue até o final do semestre letivo (dezembro de 2023). |
 | RE-02  | A equipe de desenvolvimento está restrita a recursos internos da universidade, sem a possibilidade de contratar terceiros. |
 | RE-03  | A aplicação deve ser desenvolvida para funcionar em navegadores da web modernos, excluindo versões mais antigas que não sejam amplamente suportadas. |
-| RE-04  | O aplicativo deve atender a regulamentações de privacidade de dados e segurança de informações vigentes, seguindo todas as leis e regulamentos aplicáveis. |
-| RE-05  | Não será possível implementar um módulo de backend completo devido a restrições de recursos e tempo. Portanto, o aplicativo se restringirá às tecnologias básicas de web no frontend. |
+| RE-04  | O site deve atender a regulamentações de privacidade de dados e segurança de informações vigentes, seguindo todas as leis e regulamentos aplicáveis. |
+| RE-05  | Não será possível implementar um módulo de backend completo devido a restrições de recursos e tempo. Portanto, o site se restringirá às tecnologias básicas de web no frontend. |
   
 Essas restrições definem os limites e as condições dentro das quais o projeto deve ser executado, garantindo que o desenvolvimento seja controlado e cumpra as restrições definidas.  
   
   
 # Projeto de Interface  
   
-  Neste primeiro estágio de desenvolvimento e criação de um protótipo para nosso projeto, entre as diversas ideias discutidas pela equipe durante as reuniões semanais de brainstorming, chegamos à ideia final de que a primeira versão do projeto seria simplificada para facilitar a familiarização dos clientes. O objetivo é oferecer um aplicativo de fácil utilização para a divisão de despesas ao final de um encontro ou viagem, introduzindo novas ideias e funções mais complexas nas futuras versões do projeto.  
+  Neste primeiro estágio de desenvolvimento e criação de um protótipo para nosso projeto, entre as diversas ideias discutidas pela equipe durante as reuniões semanais de brainstorming, chegamos à ideia final de que a primeira versão do projeto seria simplificada para facilitar a familiarização dos clientes. O objetivo é oferecer um site de fácil utilização para a divisão de despesas ao final de um encontro ou viagem, introduzindo novas ideias e funções mais complexas nas futuras versões do projeto.  
   
   
 ## User Flow  
