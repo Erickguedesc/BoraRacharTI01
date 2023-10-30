@@ -1,0 +1,47 @@
+
+
+body {
+    display: table;
+    min-height: 100vh;
+    width: 100%;
+}
+
+nav img { width: 75px; }
+
+button.navbar-toggler, nav img, nav form button.btn-dark { margin-right: 1vw; }
+
+.navbar-brand, .nav-item, nav form button { margin-left: 1.5vw }
+
+nav { margin-bottom: 2vw; }
+
+.botao {
+    text-decoration: none;
+    color: white;
+}
+
+
+footer {
+    
+    display: table-row;
+    height: 1px;
+    width: 100%;
+    background-color: black;
+    color: white;
+}
+
+footer > div {
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2vw;
+}
+
+footer p { margin: 0; }
+
+
+/*Altera senha*/
+
+#formSenha {
+    display: ;
+}
