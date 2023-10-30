@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<!--Caio Gabriel de Lima Leal-->
+<html>
+<head>
+    <title>Bora Rachar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css"/> 
+
+</head>
+<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200&family=Roboto+Condensed&family=Roboto:wght@300&display=swap" rel="stylesheet">
+
+    <nav class="navbar navbar-dark bg-black navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/index.html">
+                <img src="img/borarachar.png" alt="logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/expenseDivision/expenseDivision.html">Divisão de Despesa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/editAccount/exibi-dados.html">Editar Conta</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/groupCreation/groupCreation.html">Criação de Grupo</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <button class="btn btn-outline-warning" type="submit">Criar conta</button>
+                    <button class="btn btn-dark" type="submit">Entrar</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div id="divisao1">
+        <h2>Divisão #1</h2>
+        <button id="adicionar-comanda-button" onclick="adicionarComanda()">Adicionar Comanda</button>
+        <div class="comanda" onclick="mostrarItens(1)">
+            <span id="nomeComanda1">Comanda da Pessoa 1</span>
+            <button class="add-item-button" onclick="adicionarItemNaComanda(1)">+</button>
+            <button class="editar-nome-button" onclick="editarNomeComanda(1)">Editar Nome</button>
+            <button class="excluir-comanda-button" onclick="excluirComanda(1)">Excluir Comanda</button>
+            <div id="totalComanda1">Total: R$ 0.00</div> 
+        </div>
+        <div class="comanda" onclick="mostrarItens(2)"> 
+            <span id="nomeComanda2">Comanda da Pessoa 2</span>
+            <button class="add-item-button" onclick="adicionarItemNaComanda(2)">+</button>
+            <button class="editar-nome-button" onclick="editarNomeComanda(2)">Editar Nome</button>
+            <button class="excluir-comanda-button" onclick="excluirComanda(2)">Excluir Comanda</button>
+            <div id="totalComanda2">Total: R$ 0.00</div> 
+        </div>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/editOrder/editOrder.html">Editar Comanda</a>
+        </li>
+    </div>
+
+    <div id="coletivos">
+        <h2>Gastos Coletivos</h2>
+        <button id="taxa-servico-button" onclick="adicionarTaxaServico()">Adicionar Taxa de Serviço</button>
+        <span id="taxa-servico-display">Taxa de serviço: R$ 0.00</span>
+        <h3>Itens Consumidos Coletivamente</h3>
+        <ul id="itensColetivos"></ul>
+        <button id="add-item-button" onclick="abrirPopupGastosColetivos()">Adicionar Item</button>
+    </div>
+
+    <div id="popup" class="center-popup">
+        <h2>Itens Consumidos</h2>
+        <span id="pessoaAtual" style="display: none;"></span>
+        <ul id="itensConsumidos"></ul>
+        <button id="addItemToComandaButton" onclick="adicionarItemNaComandaPopup()">Adicionar Item</button>
+        <button onclick="fecharPopup()">Fechar</button>
+    </div>
+
+    <div id="popupGastosColetivos" class="center-popup">
+        <h2>Adicionar Item Coletivo</h2>
+        <span id="pessoaAtual" style="display: none;"></span>
+        <input type="text" id="itemNome" placeholder="Nome do item">
+        <input type="text" id="itemPreco" placeholder="Preço do item">
+        <input type="text" id="consumidores" placeholder="Nomes dos consumidores (separados por vírgula)">
+        <button id="addItemToColetivoButton" onclick="adicionarItemColetivoPopup()">Adicionar Item</button>
+        <button onclick="fecharPopupGastosColetivos()">Fechar</button>
+    </div>
+    <div id="totalItensColetivos">
+        Total: R$ 0.00
+    </div>
+
+    <div id="footer">
+        Todos os direitos reservados
+    </div>
+
+    <script>
+        const consumidoresItens = {};
+        const comandas = { 1: [], 2: [] };
+        let taxaServico = 0; 
+
+        function mostrarItens(pessoa) {
+            const itensConsumidos = obterItensConsumidos(pessoa);
+            const popup = document.getElementById("popup");
+            const listaItens = document.getElementById("itensConsumidos");
+            listaItens.innerHTML = '';
+
+            for (const item of itensConsumidos) {
+                const li = document.createElement("li");
+                li.textContent = item;
+                listaItens.appendChild(li);
+            }
+
+            const pessoaAtual = document.getElementById("pessoaAtual");
+            pessoaAtual.textContent = pessoa;
+
+            document.getElementById("addItemToComandaButton").style.display = "block";
+
+            popup.style.display = "block";
+        }
+
+        function fecharPopup() {
+            const popup = document.getElementById("popup");
+            popup.style.display = "none";
+        }
+
+        function abrirPopupGastosColetivos() {
+            const popupGastosColetivos = document.getElementById("popupGastosColetivos");
+            popupGastosColetivos.style.display = "block";
+        }
+
+        function fecharPopupGastosColetivos() {
+            const popupGastosColetivos = document.getElementById("popupGastosColetivos");
+            popupGastosColetivos.style.display = "none";
+        }
+
+        function obterItensConsumidos(pessoa) {
+            if (pessoa === 1) {
+                return comandas[1];
+            } else if (pessoa === 2) {
+                return comandas[2];
+            } else {
+                return [];
+            }
+        }
+
+        function abrirMenu() {
+            alert("Menu aberto!");
+        }
+
+        function adicionarTaxaServico() {
+            const valorTaxa = prompt("Digite o valor da taxa de serviço:");
+
+            if (valorTaxa !== null) {
+                const taxa = parseFloat(valorTaxa);
+
+                if (!isNaN(taxa)) {
+                    taxaServico = taxa;  
+
+                    const taxaServicoDisplay = document.getElementById("taxa-servico-display");
+                    taxaServicoDisplay.textContent = `Taxa de serviço: R$ ${taxaServico.toFixed(2)}`;
+                } else {
+                    alert("Valor da taxa de serviço inválido.");
+                }
+            }
+        }
+
+        function adicionarItemColetivoPopup() {
+            const itemNome = document.getElementById("itemNome").value;
+            const itemPreco = document.getElementById("itemPreco").value;
+            const consumidores = document.getElementById("consumidores").value;
+
+            if (itemNome && itemPreco) {
+                const item = `${itemNome} - R$${itemPreco}`;
+
+                if (consumidores) {
+                    consumidoresItens[item] = consumidores.split(",").map(nome => nome.trim());
+                }
+
+                adicionarItemColetivoNaLista(item);
+                fecharPopupGastosColetivos();
+            }
+        }
+
+        function adicionarItemColetivoNaLista(item) {
+            const listaItensColetivos = document.getElementById("itensColetivos");
+            const li = document.createElement("li");
+            li.textContent = item;
+            li.onclick = function () {
+                adicionarNomesConsumidores(item);
+            };
+            listaItensColetivos.appendChild(li);
+        }
+
+        function adicionarNomesConsumidores(item) {
+            if (consumidoresItens[item]) {
+                alert(`Nomes dos consumidores de ${item}: ${consumidoresItens[item].join(", ")}`);
+            } else {
+                alert(`Nenhum nome de consumidor registrado para ${item}.`);
+            }
+        }
+
+        function adicionarItemNaComanda(pessoa) {
+            const itemNome = prompt(`Digite o nome do item para Pessoa ${pessoa}:`);
+            const itemPreco = prompt("Digite o preço do item:");
+
+            if (itemNome && itemPreco) {
+                const item = `${itemNome} - R$${itemPreco}`;
+                adicionarItemNaComandaDaPessoa(pessoa, item);
+            }
+        }
+
+        function adicionarItemNaComandaPopup() {
+            const pessoaAtual = parseInt(document.getElementById("pessoaAtual").textContent);
+            const itemNome = prompt(`Digite o nome do item para Pessoa ${pessoaAtual}:`);
+            const itemPreco = prompt("Digite o preço do item:");
+
+            if (itemNome && itemPreco) {
+                const item = `${itemNome} - R$${itemPreco}`;
+                adicionarItemNaComandaDaPessoa(pessoaAtual, item);
+            }
+        }
+
+        function adicionarItemNaComandaDaPessoa(pessoa, item) {
+            comandas[pessoa].push(item);
+            mostrarItens(pessoa);
+            calcularTotalComanda(pessoa); // Calcular o total e atualizar a exibição
+        }
+  
+
+        function editarNomeComanda(pessoa) {
+            const novoNome = prompt("Digite o novo nome da comanda:");
+            if (novoNome) {
+                const nomeComanda = document.getElementById(`nomeComanda${pessoa}`);
+                nomeComanda.textContent = novoNome;
+            }
+        }
+
+        // Função para calcular o total da comanda e atualizar a exibição
+        function calcularTotalComanda(pessoa) {
+            const comanda = comandas[pessoa];
+            let total = 0;
+            for (const item of comanda) {
+                const preco = parseFloat(item.split("R$")[1]);
+                if (!isNaN(preco)) {
+                    total += preco;
+                }
+            }
+            const totalComanda = document.getElementById(`totalComanda${pessoa}`);
+            totalComanda.textContent = `Total: R$ ${total.toFixed(2)}`;
+        }
+
+        function adicionarComanda() {
+    // Gere um novo ID para a comanda
+    const novaComandaId = Object.keys(comandas).length + 1;
+
+    // Crie os elementos HTML para a nova comanda
+    const novaComanda = document.createElement("div");
+    novaComanda.classList.add("comanda");
+    novaComanda.onclick = function () {
+        mostrarItens(novaComandaId);
+    };
+
+    const nomeComanda = document.createElement("span");
+    nomeComanda.id = `nomeComanda${novaComandaId}`;
+    nomeComanda.textContent = `Comanda da Pessoa ${novaComandaId}`;
+    novaComanda.appendChild(nomeComanda);
+
+    const addItemButton = document.createElement("button");
+    addItemButton.classList.add("add-item-button");
+    addItemButton.textContent = "+";
+    addItemButton.onclick = function () {
+        adicionarItemNaComanda(novaComandaId);
+    };
+    novaComanda.appendChild(addItemButton);
+
+    const editarNomeButton = document.createElement("button");
+    editarNomeButton.classList.add("editar-nome-button");
+    editarNomeButton.textContent = "Editar Nome";
+    editarNomeButton.onclick = function () {
+        editarNomeComanda(novaComandaId);
+    };
+    novaComanda.appendChild(editarNomeButton);
+
+    const excluirComandaButton = document.createElement("button");
+    excluirComandaButton.classList.add("excluir-comanda-button");
+    excluirComandaButton.textContent = "Excluir Comanda";
+    excluirComandaButton.onclick = function () {
+        excluirComanda(novaComandaId);
+    };
+    novaComanda.appendChild(excluirComandaButton);
+
+    const totalComanda = document.createElement("div");
+    totalComanda.id = `totalComanda${novaComandaId}`;
+    totalComanda.textContent = "Total: R$ 0.00";
+    novaComanda.appendChild(totalComanda);
+
+    // Adicione a nova comanda à página
+    document.getElementById("divisao1").appendChild(novaComanda);
+
+    comandas[novaComandaId] = [];
+    }
+    function excluirComanda(pessoa) {
+    // Remova a comanda da página
+    const comanda = document.querySelector(`.comanda span#nomeComanda${pessoa}`).parentNode;
+    comanda.remove();
+
+    // Remova a comanda do registro
+    delete comandas[pessoa];
+    }
+//--------------------//
+    function calcularTotalItensColetivos() {
+        let totalItensColetivos = 0;
+//soma os valores dos itens consumidos 
+        const itensColetivos = document.querySelectorAll("#itensColetivos li");
+        itensColetivos.forEach((item) => {
+            const itemText = item.textContent;
+            const itemPreco = parseFloat(itemText.split("R$")[1]);
+            if (!isNaN(itemPreco)) {
+                totalItensColetivos += itemPreco;
+            }
+        });
+
+        // Adicione a taxa de serviço ao total
+        totalItensColetivos += taxaServico;
+
+        return totalItensColetivos;
+    }
+
+    // Função para atualizar a exibição do total de itens consumidos coletivamente
+    function atualizarTotalItensColetivos() {
+        const totalItensColetivos = calcularTotalItensColetivos();
+        const totalItensColetivosDisplay = document.getElementById("totalItensColetivos");
+        totalItensColetivosDisplay.textContent = `Total: R$ ${totalItensColetivos.toFixed(2)}`;
+    }
+
+    // Função para adicionar um item coletivo na lista
+    function adicionarItemColetivoNaLista(item) {
+        const listaItensColetivos = document.getElementById("itensColetivos");
+        const li = document.createElement("li");
+        li.textContent = item;
+        li.onclick = function () {
+            adicionarNomesConsumidores(item);
+        };
+        listaItensColetivos.appendChild(li);
+
+        // Atualize o total após adicionar um novo item
+        atualizarTotalItensColetivos();
+    }
+    </script>
+</body>
+</html>

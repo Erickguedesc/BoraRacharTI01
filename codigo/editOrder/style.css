@@ -1,0 +1,148 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#logo {
+    width: 100px;
+}
+
+.container-fluid { padding: 0; }
+
+nav img { width: 75px; }
+
+button.navbar-toggler, nav img, nav form button.btn-dark { margin-right: 1vw; }
+
+.navbar-brand, .nav-item, nav form button { margin-left: 1.5vw }
+
+nav { margin-bottom: 2vw; }
+
+#menu-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    padding: 10px 15px;
+    cursor: pointer;
+    border: 1px solid white;
+}
+.comanda {
+    border: 1px solid #ccc;
+    padding: 5px;
+    margin: 5px;
+    cursor: pointer;
+    position: relative;
+}
+.add-item-button {
+    background-color: #444;
+    border: none;
+    color: #fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+}
+.editar-nome-button {
+    background-color: lightgray;
+    color: black;
+    border: black;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 1%;
+    font-size: 15px;
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 10px;
+}
+
+#coletivos {
+    margin: 20px;
+}
+#taxa-servico-button {
+    background-color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+#add-item-button {
+    background-color: #000000;
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+#itensConsumidos {
+    list-style-type: none;
+}
+.center-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ccc;
+    border: 4px solid #000000;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 1000;
+    text-align: center;
+}
+.center-popup h2 {
+    margin: 0;
+}
+.center-popup ul {
+    list-style-type: none;
+    padding: 0;
+}
+.center-popup button {
+    background-color: #444;
+    border: none;
+    color: #fff;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: block;
+    margin: 10px auto;
+}
+#footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 5px;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    margin-top: 20px;
+}
+#adicionar-comanda-button {
+    border-radius: 10px;
+}
+.button-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+#totalItensColetivos {
+    margin: 10px;
+    border: 1px solid black;
+    padding: 10px;
+}
+
+
+@media screen and (min-width: 992px) {
+    .navbar-brand, .nav-item { transition: 0.3s; }
+
+    .navbar-brand:hover, .nav-item:hover, .navbar-nav > li > .active:hover {
+        transform: scale(1.2);
+        color: #ffc107;
+    }
+}
