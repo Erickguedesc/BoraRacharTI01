@@ -1,0 +1,87 @@
+
+
+/* Para definir a largura do formulario de cadastro */
+.form-container    {
+    max-width: 450px;
+    padding: 1rem;
+
+}
+
+
+.navbar button {
+    margin-right: 5px; /* Adicione margem à direita dos botões */
+    margin-left: 10px;
+}
+
+
+/* Estilo para o menu */
+
+header {
+    background-color: black;
+    color: white;
+    padding: 1rem;
+    width: 100%;
+    margin-top: 0rem;
+   
+}
+
+
+.navbar {
+    max-width: 100%; /* Para ocupar toda a largura da tela */
+    margin: 0; /* Para remover qualquer margem padrão */
+}
+
+.navbar-brand img {
+    width: 75px; /* Tamanho da imagem do logotipo */
+}
+
+/* Estilo para o formulário */
+.form-container {
+    max-width: 400px;
+    padding: 1rem;
+    margin: 0 auto; /* Para centralizar o formulário horizontalmente */
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Para centralizar o conteúdo verticalmente */
+    min-height: 100vh;
+}
+
+/* Responsividade do menu */
+
+@media (max-width: 768px) {
+    .navbar-nav {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .navbar-nav .nav-link {
+        margin: 0.5rem 0;
+    }
+}
+
+
+footer {
+    
+    display: table-row;
+    height: 1px;
+    width: 100%;
+    background-color: black;
+    color: white;
+}
+
+footer > div {
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2vw;
+}
+
+footer p{margin:0; 
+};
+
+
+
