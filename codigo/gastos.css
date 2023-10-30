@@ -1,0 +1,55 @@
+:root {
+    --size-titulo-top-d: 1.5rem;
+    --size-subtitulo-d: 1.25rem;
+    --size-texto-d: 1rem;
+    --weight-titulo-top: 700;
+    --weight-subtitulo: 500;
+    --weight-texto: 400;
+}
+
+body, html {
+    min-height: 100%; 
+    margin: 0; 
+    padding: 0;
+}
+
+/* TÍTULOS E TEXTOS */
+.titulo-top {
+    font-size: var(--size-titulo-top-d);
+    font-weight: var(--weight-titulo-top);
+}
+
+.subtitulo {
+    font-size: var(--size-subtitulo-d);
+    font-weight: var(--weight-subtitulo);
+}
+
+.texto {
+    font-size: var(--size-texto-d);
+    font-weight: var(--weight-texto);
+}
+
+/* FIM TÍTULOS E TEXTOS */
+
+/* CHECKBOX DO FORMULÁRIO */
+input[type="checkbox"] {
+    margin: 0 10px;
+}
+
+/* FIM CHECKBOX DO FORMULÁRIO */
+
+/* HEADER*/
+nav img {
+    width: 75px;
+}
+
+/* FIM HEADER*/
+
+/* FOOTER */
+footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+/* FIM FOOTER */
