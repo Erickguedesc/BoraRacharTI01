@@ -60,7 +60,7 @@ function criarconta() {
     document.getElementById("confirmarSenha").value = "";
 }
 
-// Resto do código...
+
 
 // Funcão para limpar o formulário
 function Limpar() {
