@@ -1,4 +1,4 @@
-// Função para criar conta //
+// Função para criar conta
 function criarconta() {
     const nome = document.getElementById("nome").value;
     const email = document.getElementById("email").value;
@@ -12,9 +12,21 @@ function criarconta() {
         return;
     }
 
+    // Verifica se o email é válido (contém '@')
+    if (email.indexOf('@') === -1) {
+        alert("O endereço de e-mail deve conter o caractere '@'.");
+        return;
+    }
+
     // Verifica se a senha tem pelo menos 6 caracteres
     if (senha.length < 6) {
         alert("A senha deve ter pelo menos 6 caracteres.");
+        return;
+    }
+
+    // Verifica se as senhas são iguais
+    if (senha !== confirmarSenha) {
+        alert("As senhas não coincidem. Por favor, digite as senhas novamente.");
         return;
     }
 
@@ -48,8 +60,9 @@ function criarconta() {
     document.getElementById("confirmarSenha").value = "";
 }
 
+// Resto do código...
 
-// funcão para limpar o formulario //
+// Funcão para limpar o formulário
 function Limpar() {
     // Acesse os campos do formulário e redefina seus valores
     document.getElementById("nome").value = "";
@@ -59,8 +72,7 @@ function Limpar() {
     document.getElementById("confirmarSenha").value = "";
 }
 
-
-// função para o usuario excluir um email cadastrado anteriomente e solicitar uma senha senha para excluir esse email  //
+// Função para o usuário excluir um email cadastrado anteriormente e solicitar uma senha para excluir esse email
 function excluirConta() {
     const emailParaExcluir = prompt("Digite o email da conta que deseja excluir:");
     if (emailParaExcluir === null) {
