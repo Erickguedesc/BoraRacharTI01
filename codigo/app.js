@@ -1,3 +1,5 @@
+                                                      // codigo ok //
+
 // Função para criar conta
 function criarconta() {
     const nome = document.getElementById("nome").value;
@@ -21,7 +23,7 @@ function criarconta() {
     // Verifica se a senha tem pelo menos 6 caracteres
     if (senha.length < 6) {
         alert("A senha deve ter pelo menos 6 caracteres.");
-        return;
+        return ;
     }
 
     // Verifica se as senhas são iguais
@@ -59,7 +61,6 @@ function criarconta() {
     document.getElementById("senha").value = "";
     document.getElementById("confirmarSenha").value = "";
 }
-
 
 
 // Funcão para limpar o formulário
@@ -104,3 +105,4 @@ function excluirConta() {
     localStorage.removeItem(emailParaExcluir);
     alert("Conta excluída com sucesso.");
 }
+
