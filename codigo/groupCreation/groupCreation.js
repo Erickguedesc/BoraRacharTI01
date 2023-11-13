@@ -63,7 +63,7 @@ function createGroup (groupsList) {
     group.innerHTML = `
     <div>
         <input type="text" placeholder="Nome do grupo" class="group-title form-control-dark fs-3">
-        <button type="button" class="btn btn-primary"><img src="img/share-symbol.svg" alt="share-symbol"></button>
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#shareModal"><img src="img/share-symbol.svg" alt="share-symbol"></button>
     </div>
     <ul class="members-list list-group">
         <!--Generated members will be appended here-->
@@ -150,6 +150,21 @@ function editMember (formButton) {
     newMemberForm.querySelector(".cancel-form-button-container").classList.remove("d-none");
     newMemberForm.querySelector(".success-form-button-container").classList.remove("d-none");
     newMemberForm.querySelector(".edit-form-button-container").classList.add("d-none");
+}
+
+function generateShareLink() {
+    const shareLinkInput = document.getElementById("shareLink");
+    const viewMode = document.getElementById("viewMode").checked;
+
+    //Implement logic to generate a unique shareable link and store the access mode (view/edit) on the server.
+
+    // const shareLink = `https://example.com/${generateRandomString()}`;
+
+    shareLinkInput.value = shareLink;
+}
+
+function generateRandomString() {
+    return Math.random().toString(36).substring(7);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
