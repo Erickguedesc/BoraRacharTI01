@@ -1,41 +1,37 @@
-// Função para salvar o valor da taxa de serviço no Local Storage
-function salvarTaxaServico() {
-    const taxaInput = document.getElementById('taxa');
-    const taxaValor = taxaInput.value;
-    
-    if (taxaValor) {
-        localStorage.setItem('taxaServico', taxaValor);
-    }
-}
-
-// Função para carregar o valor da taxa de serviço do Local Storage
-function carregarTaxaServico() {
-    const taxaInput = document.getElementById('taxa');
-    const taxaValor = localStorage.getItem('taxaServico');
-    
-    if (taxaValor) {
-        taxaInput.value = taxaValor;
-    }
-}
-
-// Carregar o valor da taxa de serviço ao carregar a página
-carregarTaxaServico();
-
-// Função para buscar a lista de membros a partir do arquivo JSON
-async function fetchProducts(){
+// Função para buscar a lista de membros a partir do JSON Server
+async function fetchMembersFromServer() {
     try {
-        const response = await fetch(`assets/data/membros.json`);
+        const response = await fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/users');
         const data = await response.json();
         return data;
     } catch (error) {
-        console.error(`Erro ao buscar os dados: `, error);
+        console.error('Erro ao buscar os dados: ', error);
     }
 }
+
+// Função para criar dinamicamente as opções do select com base nos membros obtidos
+async function criarOpcoesSelect() {
+    const select = document.getElementById('filtroMembro');
+
+    // Obtenha os membros do servidor
+    const membros = await fetchMembersFromServer();
+
+    // Crie as opções com base nos membros obtidos
+    membros.forEach((membro) => {
+        const option = document.createElement('option');
+        option.value = membro.name;
+        option.text = membro.name;
+        select.appendChild(option);
+    });
+}
+
+// Chame a função para criar as opções do select
+criarOpcoesSelect();
 
 // Função para buscar a lista de membros a partir do arquivo JSON e exibi-los
 async function loadMembers() {
     try {
-        const data = await fetchProducts(); 
+        const data = await fetchMembersFromServer();
 
         const dividirComDiv = document.getElementById('dividirCom');
 
@@ -43,12 +39,12 @@ async function loadMembers() {
         data.forEach(membro => {
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
-            checkbox.value = membro.nome;
-            checkbox.id = membro.nome;
+            checkbox.value = membro.name;
+            checkbox.id = membro.name;
 
             const label = document.createElement('label');
             label.appendChild(checkbox);
-            label.appendChild(document.createTextNode(membro.nome));
+            label.appendChild(document.createTextNode(membro.name));
 
             dividirComDiv.appendChild(label);
         });
@@ -60,7 +56,59 @@ async function loadMembers() {
 // Chame a função para buscar e exibir os membros quando necessário
 loadMembers();
 
-// Função para adicionar um novo item
+// Função para adicionar a taxa de serviço no servidor
+function adicionarTaxa() {
+    const produtoValor = document.getElementById('produtoValor').value / 100;
+
+    // Obter as pessoas selecionadas
+    const pessoasSelecionadas = [];
+    const checkboxes = document.querySelectorAll('#dividirCom input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        if (checkbox.checked) {
+            pessoasSelecionadas.push(checkbox.value);
+        }
+    });
+
+    if (!produtoNome || !produtoValor || pessoasSelecionadas.length === 0) {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    const novoItem = {
+        id: 0,
+        name: "Taxa de serviço",
+        price: parseFloat(produtoValor),
+        members: pessoasSelecionadas
+    };
+
+    // Enviar o novo item para o servidor
+    fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(novoItem),
+    })
+        .then(response => response.json())
+        .then(data => {
+            // Limpar o formulário após o envio bem-sucedido
+            limparFormulario();
+            // Carregar novamente os itens do servidor após adicionar um novo
+            carregarItensDoServidor();
+        })
+        .catch(error => console.error('Erro:', error));
+}
+
+// Função para limpar o formulário após o envio
+function limparFormulario() {
+    document.getElementById('produtoNome').value = '';
+    document.getElementById('produtoValor').value = '';
+    document.querySelectorAll('#dividirCom input[type="checkbox"]').forEach(checkbox => {
+        checkbox.checked = false;
+    });
+}
+
+// Função para adicionar um novo item no servidor
 function adicionarItem() {
     const produtoNome = document.getElementById('produtoNome').value;
     const produtoValor = document.getElementById('produtoValor').value;
@@ -80,99 +128,270 @@ function adicionarItem() {
     }
 
     const novoItem = {
-        nome: produtoNome,
-        valor: parseFloat(produtoValor),
-        dividirCom: pessoasSelecionadas
+        id: null,
+        name: produtoNome,
+        price: parseFloat(produtoValor),
+        members: pessoasSelecionadas
     };
 
-    // Recuperar os itens existentes do Local Storage
-    let itens = JSON.parse(localStorage.getItem('itens')) || [];
-
-    // Adicionar o novo item à lista
-    itens.push(novoItem);
-
-    // Atualizar o Local Storage
-    localStorage.setItem('itens', JSON.stringify(itens));
-
-    // Limpar o formulário
-    document.getElementById('produtoNome').value = '';
-    document.getElementById('produtoValor').value = '';
-    document.getElementById('dividirCom').value = 'Dividir com:';
-
-    // Atualizar a tabela
-    atualizarTabela(itens);
+    // Enviar o novo item para o servidor
+    fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(novoItem),
+    })
+        .then(response => response.json())
+        .then(data => {
+            // Limpar o formulário após o envio bem-sucedido
+            limparFormulario();
+            // Carregar novamente os itens do servidor após adicionar um novo
+            carregarItensDoServidor();
+            // Verifique se há uma taxa de serviço definida
+            const taxaDeServico = parseFloat(document.getElementById('taxaDeServico').value);
+            if (!isNaN(taxaDeServico)) {
+                adicionarTaxaDeServico(taxaDeServico, pessoasSelecionadas);
+            }
+        })
+        .catch(error => console.error('Erro:', error));
 }
 
-// Função para atualizar a tabela com os itens
+// Função para editar um item no servidor JSON
+function editarItem(index) {
+    fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products')
+        .then(response => response.json())
+        .then(items => {
+            const item = items[index];
+            if (item) {
+                const opcao = prompt("Qual informação você deseja editar? (nome, preço, membros)");
+                if (opcao === "nome") {
+                    const novoNome = prompt("Novo nome do produto:", item.name);
+                    if (novoNome !== null) {
+                        item.name = novoNome;
+                        return fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${item.id}`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(item),
+                        });
+                    }
+                } else if (opcao === "preço") {
+                    const novoValor = prompt("Novo valor do produto:", item.price);
+                    if (novoValor !== null) {
+                        item.price = parseFloat(novoValor);
+                        return fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${item.id}`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(item),
+                        });
+                    }
+                } else if (opcao === "membros") {
+                    const novoDividirCom = prompt("Nova lista de pessoas para dividir:", item.members.join(", "));
+                    if (novoDividirCom !== null) {
+                        item.members = novoDividirCom.split(",").map(s => s.trim());
+                        return fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${item.id}`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(item),
+                        });
+                    }
+                }
+            }
+        })
+        .then(() => {
+            return fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products');
+        })
+        .then(response => response.json())
+        .then(data => {
+            atualizarTabela(data);
+        })
+        .catch(error => {
+            console.error('Erro ao editar o item:', error);
+            // Lógica para lidar com o erro, como exibir uma mensagem para o usuário
+        });
+}
+
+// Função para excluir um item do servidor
+function excluirItem(index) {
+    const confirmacao = confirm("Tem certeza que deseja excluir este item?");
+    if (confirmacao) {
+        // Suponha que 'itens' seja o array local que contém os itens do servidor
+        const itemId = itens[index].id; // Obtém o ID correspondente ao índice local
+
+        fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${itemId}`, {
+            method: 'DELETE',
+        })
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            }
+            throw new Error('Erro ao excluir o item.');
+        })
+        .then(data => {
+            carregarItensDoServidor(); // Recarrega os itens após a exclusão
+        })
+        .catch(error => {
+            console.error('Erro ao excluir o item:', error);
+            // Lógica para lidar com o erro, como exibir uma mensagem para o usuário
+        });
+    }
+}
+
+// Função para atualizar a tabela com os itens do servidor
 function atualizarTabela(itens) {
     const tabela = document.getElementById('tabela');
     const tbody = tabela.querySelector('tbody');
     tbody.innerHTML = '';
+    const filtroMembro = document.querySelector('#filtroMembro').value;
+
+    let total = 0; // Inicializa o total como zero
+    let totalPorMembro = {}; // Inicializa o total de taxa de serviço por membro
 
     itens.forEach((item, index) => {
-        const newRow = tbody.insertRow();
-        newRow.innerHTML = `
+        if (filtroMembro === 'todos' || item.members.includes(filtroMembro)) {
+            const newRow = tbody.insertRow();
+            newRow.innerHTML = `
             <td>${index + 1}</td>
-            <td>${item.nome}</td>
-            <td>R$ ${item.valor.toFixed(2)}</td>
-            <td>${item.dividirCom}</td>
-            <td><button type="button" class="btn btn-warning" onclick="editarItem(${index})">Editar</button></td>
-            <td><button type="button" class="btn btn-danger" onclick="excluirItem(${index})">Excluir</button></td>
+            <td>${item.name}</td>
+            <td>R$ ${item.price.toFixed(2)}</td>
+            <td>${item.members}</td>
+            <td><button type="button" class="btn btn-warning editar-btn">Editar</button></td>
+            <td><button type="button" class="btn btn-danger excluir-btn">Excluir</button></td>
         `;
-    });
-}
+            // Adiciona o preço do item ao total
+            total += item.price; // Adiciona o preço do item ao total
 
-// Função para editar um item
-function editarItem(index) {
-    const itens = JSON.parse(localStorage.getItem('itens')) || [];
-    const item = itens[index];
-    if (item) {
-        const opcao = prompt("Qual informação você deseja editar? (nome, valor, dividirCom)");
-        if (opcao === "nome") {
-            const novoNome = prompt("Novo nome do produto:", item.nome);
-            if (novoNome !== null) {
-                item.nome = novoNome;
-                localStorage.setItem('itens', JSON.stringify(itens));
-                atualizarTabela(itens);
-            }
-        } else if (opcao === "valor") {
-            const novoValor = prompt("Novo valor do produto:", item.valor);
-            if (novoValor !== null) {
-                item.valor = parseFloat(novoValor);
-                localStorage.setItem('itens', JSON.stringify(itens));
-                atualizarTabela(itens);
-            }
-        } else if (opcao === "dividirCom") {
-            const novoDividirCom = prompt("Nova lista de pessoas para dividir:", item.dividirCom.join(", "));
-            if (novoDividirCom !== null) {
-                item.dividirCom = novoDividirCom.split(",").map(s => s.trim());
-                localStorage.setItem('itens', JSON.stringify(itens));
-                atualizarTabela(itens);
+            // Verifica se o item está associado a mais de um membro
+            if (item.members.length > 1) {
+                const valorDividido = item.price / item.members.length; // Calcula o valor dividido
+
+                // Atribui o valor dividido a cada membro do item
+                item.members.forEach(member => {
+                    if (!totalPorMembro[member]) {
+                        totalPorMembro[member] = 0;
+                    }
+                    totalPorMembro[member] += valorDividido;
+                });
+            } else {
+                // Se o item está associado a apenas um membro, atribui o valor normalmente
+                const member = item.members[0];
+                if (!totalPorMembro[member]) {
+                    totalPorMembro[member] = 0;
+                }
+                totalPorMembro[member] += item.price;
             }
         }
+    });
+
+    // Adicionando os event listeners para os botões de edição e exclusão
+    const editarButtons = document.querySelectorAll('.editar-btn');
+    editarButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            editarItem(index); // Chama a função editarItem com o índice
+        });
+    });
+
+    const excluirButtons = document.querySelectorAll('.excluir-btn');
+    excluirButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            excluirItem(index); // Chama a função excluirItem com o índice
+        });
+    });
+
+    // Mostra o total na barra de total
+    const totalElement = document.getElementById('total');
+
+    if (filtroMembro !== 'todos') {
+        const totalFiltrado = Object.keys(totalPorMembro)
+            .filter(member => member === filtroMembro)
+            .reduce((acc, member) => acc + totalPorMembro[member], 0);
+
+        totalElement.textContent = `R$ ${totalFiltrado.toFixed(2)}`;
+    } else {
+        totalElement.textContent = `R$ ${total.toFixed(2)}`;
     }
+
+    // Exibe os totais individuais por membro
+    console.log(totalPorMembro); // Aqui você pode exibir ou usar os totais individuais por membro como preferir
 }
 
-// Função para excluir um item
-function excluirItem(index) {
-    const itens = JSON.parse(localStorage.getItem('itens')) || [];
-    if (confirm("Tem certeza de que deseja excluir este item?")) {
-        itens.splice(index, 1);
-        localStorage.setItem('itens', JSON.stringify(itens));
-        atualizarTabela(itens);
-    }
+// Função para carregar itens do servidor e atualizar a tabela
+function carregarItensDoServidor() {
+    fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products')
+        .then(response => response.json())
+        .then(data => {
+            atualizarTabela(data); // Atualizar a tabela com os dados recebidos do servidor
+        })
+        .catch(error => console.error('Erro:', error));
 }
 
-// Evento para adicionar um novo item
+document.getElementById("adicionarServiceCharge").addEventListener("click", () => {
+    const taxaDeServicoInput = document.getElementById('taxa');
+    const taxaDeServico = taxaDeServicoInput.value;
+
+    if (taxaDeServico.trim() === '') {
+        alert("Insira um valor para a taxa de serviço!");
+        return;
+    }
+
+    const valorDaTaxa = parseFloat(taxaDeServico);
+    if (isNaN(valorDaTaxa) || valorDaTaxa <= 0) {
+        alert("Insira um valor válido para a taxa de serviço!");
+        return;
+    }
+
+    // Convertendo a porcentagem para o valor decimal
+    const taxaDecimal = valorDaTaxa / 100;
+
+    // Simulando o envio da taxa de serviço para um servidor
+    const endpoint = 'https://jsonserver-bora-rachar.juliamedeiros7.repl.co/groups/1'; // Endpoint do servidor
+    fetch(endpoint, {
+        method: 'PATCH', // Método PATCH para atualizar os dados
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ serviceCharge: taxaDecimal }) // Envia a taxa de serviço no corpo da requisição
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Erro ao enviar a taxa de serviço.'); // Tratamento de erro
+            }
+            return response.json();
+        })
+        .then(data => {
+            // Se a resposta for bem-sucedida, você pode tratar a resposta ou fazer outras operações necessárias
+            console.log('Taxa de serviço atualizada:', data);
+            const serviceChargeButton = document.getElementById('service-charge');
+            serviceChargeButton.textContent = `${valorDaTaxa.toFixed(1)}%`;
+            serviceChargeButton.classList.remove('btn-outline-light');
+            serviceChargeButton.disabled = true;
+        })
+        .catch(error => {
+            console.error('Erro:', error.message); // Tratamento de erro
+            alert('Ocorreu um erro ao enviar a taxa de serviço.');
+        });
+});
+
+// Evento para adicionar um novo item ao clicar no botão
 document.getElementById('adicionar').addEventListener('click', adicionarItem);
 
-// Carregar itens do Local Storage e atualizar a tabela
-const itens = JSON.parse(localStorage.getItem('itens')) || [];
-atualizarTabela(itens);
+// Event listener para o filtro de membro
+document.querySelector('#filtroMembro').addEventListener('change', () => {
+    carregarItensDoServidor(); // Recarrega os itens ao alterar o filtro
+});
 
+// Event listener para carregar os itens ao carregar a página
+document.addEventListener('DOMContentLoaded', () => {
+    carregarItensDoServidor();
+});
 
-
-
+//-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 //MENU CONTA
 function menuToggle() {
