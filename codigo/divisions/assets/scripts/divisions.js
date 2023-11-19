@@ -217,29 +217,26 @@ function editarItem(index) {
         });
 }
 
-// Função para excluir um item do servidor
-function excluirItem(index) {
-    const confirmacao = confirm("Tem certeza que deseja excluir este item?");
-    if (confirmacao) {
-        // Suponha que 'itens' seja o array local que contém os itens do servidor
-        const itemId = itens[index].id; // Obtém o ID correspondente ao índice local
+// Função para excluir um item no servidor JSON usando fetch API
+async function excluirItem(index) {
+    if (confirm("Tem certeza de que deseja excluir este item?")) {
+        try {
+            const response = await fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${index+1}`, {
+                method: 'DELETE',
+            });
 
-        fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${itemId}`, {
-            method: 'DELETE',
-        })
-        .then(response => {
             if (response.ok) {
-                return response.json();
+                const data = await response.json();
+                console.log(data.message); // Mensagem de sucesso da exclusão
+                carregarItensDoServidor();
+                atualizarTabela();
+            } else {
+                const errorData = await response.json();
+                console.error(errorData.error); // Mensagem de erro, se houver
             }
-            throw new Error('Erro ao excluir o item.');
-        })
-        .then(data => {
-            carregarItensDoServidor(); // Recarrega os itens após a exclusão
-        })
-        .catch(error => {
-            console.error('Erro ao excluir o item:', error);
-            // Lógica para lidar com o erro, como exibir uma mensagem para o usuário
-        });
+        } catch (error) {
+            console.error("Ocorreu um erro ao excluir o item:", error);
+        }
     }
 }
 
@@ -253,6 +250,7 @@ function atualizarTabela(itens) {
     let total = 0; // Inicializa o total como zero
     let totalPorMembro = {}; // Inicializa o total de taxa de serviço por membro
 
+    tbody.innerHTML = '';
     itens.forEach((item, index) => {
         if (filtroMembro === 'todos' || item.members.includes(filtroMembro)) {
             const newRow = tbody.insertRow();
