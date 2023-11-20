@@ -1,5 +1,13 @@
 const apiURL = 'https://jsonserver-bora-rachar.juliamedeiros7.repl.co/';
 
+// Função para validar a senha usando a expressão regular
+function validarSenha(senha) {
+    const regexSenha = /^(?=.*[A-Z])(?=.*[*!#@$%&])(?=.*[0-9])(?=.*[a-z]).{6,15}$/;
+    return regexSenha.test(senha);
+    
+}
+
+
 // Função para criar conta
 function criarconta() {
     const nome = document.getElementById("nome").value;
@@ -20,9 +28,9 @@ function criarconta() {
         return;
     }
 
-    // Verifica se a senha tem pelo menos 6 caracteres
-    if (senha.length < 6) {
-        alert("A senha deve ter pelo menos 6 caracteres.");
+    // Verifica se a senha tem pelo menos 6 caracteres e atende aos critérios da expressão regular
+    if (senha.length < 6 || !validarSenha(senha)) {
+        alert("A senha deve conter pelo menos 6 e no máximo 15 caracteres, incluindo pelo menos uma letra maiúscula, letra minúscula, um número e um caractere especial entre os seguintes: !, #, $, %, &. EX: Senha@123");
         return;
     }
 
@@ -38,6 +46,12 @@ function criarconta() {
     if (contaJSON !== null) {
         // A conta já existe
         alert("O email já foi cadastrado. Por favor, escolha outro email ou faça login.");
+        return;
+    }
+    
+       // Verifica se o telefone contém apenas números
+       if (!/^\d+$/.test(telefone)) {
+        alert("O campo de telefone deve conter apenas números.");
         return;
     }
 
@@ -61,7 +75,6 @@ function criarconta() {
     document.getElementById("senha").value = "";
     document.getElementById("confirmarSenha").value = "";
 }
-
 
 // Funcão para limpar o formulário
 function Limpar() {
@@ -143,3 +156,4 @@ document.addEventListener("submit", async (event) => {
     }
 });
 //LÓGICA LOGIN
+

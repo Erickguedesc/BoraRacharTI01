@@ -1,7 +1,7 @@
 @media screen and (min-width: 992px) {
     .navbar-brand, .nav-item { transition: 0.3s; }
     .navbar-brand:hover, .nav-item:hover, .navbar-nav > li > .active:hover {
-        color: #0d6efd;
+        color: rgb(13, 109, 252);
         transform: scale(1.2);
     }
 }
@@ -44,3 +44,7 @@ footer > div {
 }
 
 footer p { margin: 0; };
+
+nav svg{ fill:rgb(13, 109, 252)
+
+}
