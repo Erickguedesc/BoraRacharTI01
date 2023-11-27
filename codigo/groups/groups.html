@@ -64,7 +64,7 @@
             </div>
         </nav>
 
-        <section class="wrapper groups">
+        <main class="groups wrapper">
             <div id="create-group">
                 <button id="create-group-button" class="btn">
                     <svg xmlns="http://www.w3.org/2000/svg" height="50" viewBox="0 -960 960 960" width="50">
@@ -73,10 +73,25 @@
                     <span id="create-group-tooltip" class="bg-black p-1 rounded">Create group</span>
                 </button>
             </div>
+
+            <div id="enter-group-container" class="ms-auto mt-4">
+                <form id="enter-group">
+                    <label for="enter-group-input" class="mb-2">Entrar em um grupo através de link compartilhado:</label>
+                    <div class="container-fluid">
+                        <div class="row">
+                            <input type="text" id="enter-group-input" class="col-9" placeholder="Insira aqui o link" required>
+                            <div class="col-3 ps-2">
+                                <button id="enter-group-button" class="btn btn-success w-100" type="submit">Entrar</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
             <ul id="groups-list">
                 <!--Generated groups will be appended here-->
             </ul>
-        </section>
+        </main>
 
         <footer>
             <div>
@@ -85,31 +100,33 @@
         </footer>
 
         <div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
+            <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="shareModalLabel">Share Object</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
+                        <h5 class="modal-title" id="shareModalLabel">Compartilhar grupo</h5>
+                        <button type="button" class="bg-transparent border-0" data-bs-dismiss="modal" aria-bs-label="Close">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24">
+                                <path d="M256-181.912 181.912-256l224-224-224-224L256-778.088l224 224 224-224L778.088-704l-224 224 224 224L704-181.912l-224-224-224 224Z"/>
+                            </svg>
                         </button>
                     </div>
                     <div class="modal-body">
-                        <p>Share this link:</p>
-                        <input type="text" id="shareLink" class="form-control" readonly>
+                        <p>Compartilhe através do link:</p>
+                        <input type="text" id="shareLink" class="form-control" readonly placeholder="O link para o grupo será gerado aqui">
                         <hr>
-                        <p>Access Modes:</p>
+                        <p>Modos de acesso:</p>
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="accessMode" id="viewMode" checked>
-                            <label class="form-check-label" for="viewMode">View Only</label>
+                            <label class="form-check-label" for="viewMode">Leitor</label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="accessMode" id="editMode">
-                            <label class="form-check-label" for="editMode">Edit</label>
+                            <label class="form-check-label" for="editMode">Editor</label>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" onclick="generateShareLink()">Generate Link</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        <button type="button" id="generate-group-link" class="btn btn-primary">Gerar link</button>
                     </div>
                 </div>
             </div>

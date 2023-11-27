@@ -37,7 +37,6 @@ body {
 
 
 
-/*MENU CONTA*/
 #account-button {
     position: relative;
     width: 50px;
@@ -142,7 +141,6 @@ body {
 #account #account-menu ul li:hover a {
     color: #0d6efd;
 }
-/*MENU CONTA*/
 
 
 
@@ -176,11 +174,13 @@ body {
     margin-right: auto;
 }
 
-input {
+#groups-list input {
     background-color: transparent;
     border: none;
     width: 50%;
 }
+
+.modal-header svg { fill: white; }
 
 a.share-group-link { transition: 0.3s; }
 a.share-group-link:hover { transform: scale(1.5); }
@@ -236,7 +236,7 @@ a.share-group-link:hover { transform: scale(1.5); }
     transform: translate(-50%, -50%) translateX(100%);
 }
 
-#groups-list, .members-list, .success-form-button, .cancel-form-button, .edit-form-button, #create-new-member { width: 100%; }
+#groups-list, .members-list, .confirm-form-button, .delete-form-button, .edit-form-button, #create-new-member { width: 100%; }
 
 
 
