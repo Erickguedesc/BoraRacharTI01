@@ -9,7 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
     <link rel="stylesheet" type="text/css" href="style.css">
-    <script type="module" src="main.js"></script>
+    <script type="module" src="index.js"></script>
     <title>Bora Rachar - Cadastro</title>
 </head>
 
@@ -31,34 +31,32 @@
     <!--INICIO DO FORMS-->
 
     <main class="w-100 m-auto form-container">
-        <form onsubmit="return criarConta()">
+        <form id="cadastro">
             <h1 class="h3 mb-3 text-center fw-normal">Crie uma conta!</h1>
             <div class="form-floating mb-2">
-                <input type="text" class="form-control" id="nome" placeholder="" />
-                <label for="nome">Nome</label>
+                <input type="text" class="form-control" required id="nomeCadastro" required placeholder="" />
+                <label for="nomeCadastro">Nome</label>
             </div>
             <div class="form-floating mb-2">
-                <input type="email" class="form-control" id="email" placeholder="" />
-                <label for="email">Email</label>
+                <input type="email" class="form-control" required id="emailCadastro" required placeholder="" />
+                <label for="emailCadastro">Email</label>
             </div>
             <div class="form-floating mb-2">
-                <input type="text" class="form-control" id="telefone" placeholder="" />
-                <label for="telefone">Telefone</label>
+                <input type="text" class="form-control" required id="telefoneCadastro" required placeholder="" />
+                <label for="telefoneCadastro">Telefone</label>
             </div>
             <div class="form-floating mb-2">
-                <input type="password" class="form-control" id="senha" placeholder="" />
-                <label for="senha">Senha</label>
+                <input type="password" class="form-control" required id="senhaCadastro" required placeholder="" />
+                <label for="senhaCadastro">Senha</label>
             </div>
             <div class="form-floating mb-3">
-                <input type="password" class="form-control" id="confirmarSenha" placeholder="" />
-                <label for="confirmarSenha">Confirmar Senha</label>
+                <input type="password" class="form-control" required id="confirmarSenhaCadastro" required placeholder="" />
+                <label for="confirmarSenhaCadastro">Confirmar Senha</label>
             </div>
-
-            <!--FIM DO FORMS-->
 
             <!-- Botões de Criar, limpar e excluir -->
             <div class="mb-3">
-                <button class="btn btn-primary w-100 py-2" onclick="criarconta()">Criar</button>
+                <button type="submit" class="btn btn-primary w-100 py-2">Criar</button>
             </div>
             <div class="mb-3">
                 <button class="btn btn-primary w-100 py-2" onclick="Limpar()">Limpar</button>
@@ -67,6 +65,8 @@
                 <button class="btn btn-primary w-100 py-2" onclick="excluirConta()">Excluir</button>
             </div>
         </form>
+        <!--FIM DO FORMS-->
+
         <div class="mb-3 text-center w-100 ">
             <a href="login.html">Já possui uma conta? Faça login!</a>
         </div>

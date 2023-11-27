@@ -9,6 +9,16 @@ async function fetchMembersFromServer() {
     }
 }
 
+async function fetchUser(id) {
+    try {
+        const response = await fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/users/${id}`);
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error fetching JSON::', error);
+    }
+}
+
 // Função para criar dinamicamente as opções do select com base nos membros obtidos
 async function criarOpcoesSelect() {
     const select = document.getElementById('filtroMembro');
