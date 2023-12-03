@@ -18,10 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (userData.length > 0) {
                     const userId = userData[0].id;
                     localStorage.setItem('loggedInUser', userId);
-                    alert("Login successful!");
+                    alert("Login realizado com sucesso!");
                     window.location.href = 'divisions/divisions.html';
                 } else {
-                    alert("Invalid email or password.");
+                    alert("Email e/ou senha inválido/s.");
                 }
             } catch (error) {
                 console.error('Error fetching user:', error);
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             event.preventDefault();
             event.stopPropagation();
-            loginForm.classList.add('was-validated');
+            login.classList.add('was-validated');
         }
     });
 });
