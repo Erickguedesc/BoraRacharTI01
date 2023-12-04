@@ -270,7 +270,7 @@ function atualizarTabela(itens) {
             <td>R$ ${item.price.toFixed(2)}</td>
             <td>${item.members}</td>
             <td><button type="button" class="btn btn-warning editar-btn">Editar</button></td>
-            <td><button type="button" class="btn btn-danger excluir-btn">Excluir</button></td>
+            <td><button type="button" class="btn btn-danger excluir-btn" data-id="${item.id}">Excluir</button></td>
         `;
             // Adiciona o preço do item ao total
             total += item.price; // Adiciona o preço do item ao total
@@ -306,11 +306,14 @@ function atualizarTabela(itens) {
     });
 
     const excluirButtons = document.querySelectorAll('.excluir-btn');
-    excluirButtons.forEach((button, index) => {
-        button.addEventListener('click', () => {
-            excluirItem(index); // Chama a função excluirItem com o índice
-        });
+excluirButtons.forEach(button => {
+    button.addEventListener('click', (event) => {
+        const productId = event.target.dataset.id; // Obtém o ID do produto a partir do atributo data-id
+        if (confirm("Tem certeza de que deseja excluir este item?")) {
+            excluirItem(productId); // Chama a função excluirItem com o ID correto do produto a ser excluído
+        }
     });
+});
 
     // Mostra o total na barra de total
     const totalElement = document.getElementById('total');
