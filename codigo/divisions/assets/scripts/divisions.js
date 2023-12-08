@@ -9,16 +9,6 @@ async function fetchMembersFromServer() {
     }
 }
 
-async function fetchUser(id) {
-    try {
-        const response = await fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/users/${id}`);
-        const data = await response.json();
-        return data;
-    } catch (error) {
-        console.error('Error fetching JSON::', error);
-    }
-}
-
 // Função para criar dinamicamente as opções do select com base nos membros obtidos
 async function criarOpcoesSelect() {
     const select = document.getElementById('filtroMembro');
@@ -138,7 +128,6 @@ function adicionarItem() {
     }
 
     const novoItem = {
-        id: null,
         name: produtoNome,
         price: parseFloat(produtoValor),
         members: pessoasSelecionadas
@@ -162,6 +151,11 @@ function adicionarItem() {
             const taxaDeServico = parseFloat(document.getElementById('taxaDeServico').value);
             if (!isNaN(taxaDeServico)) {
                 adicionarTaxaDeServico(taxaDeServico, pessoasSelecionadas);
+            }
+
+            // Chama a função para excluir o item usando o ID retornado pelo servidor
+            if (confirm("Deseja excluir este item recém-adicionado?")) {
+                excluirUltimoItem();
             }
         })
         .catch(error => console.error('Erro:', error));
@@ -227,11 +221,26 @@ function editarItem(index) {
         });
 }
 
+// Função para excluir o último item adicionado no servidor JSON
+function excluirUltimoItem() {
+    fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products')
+        .then(response => response.json())
+        .then(items => {
+            const ultimoItem = items[items.length - 1]; // Obtém o último item adicionado
+            if (ultimoItem) {
+                excluirItem(ultimoItem.id); // Chama a função excluirItem com o ID do último item
+            }
+        })
+        .catch(error => {
+            console.error('Erro ao encontrar o último item:', error);
+        });
+}
+
 // Função para excluir um item no servidor JSON usando fetch API
-async function excluirItem(index) {
+async function excluirItem(itemId) {
     if (confirm("Tem certeza de que deseja excluir este item?")) {
         try {
-            const response = await fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${index+1}`, {
+            const response = await fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${itemId}`, {
                 method: 'DELETE',
             });
 
@@ -270,7 +279,7 @@ function atualizarTabela(itens) {
             <td>R$ ${item.price.toFixed(2)}</td>
             <td>${item.members}</td>
             <td><button type="button" class="btn btn-warning editar-btn">Editar</button></td>
-            <td><button type="button" class="btn btn-danger excluir-btn">Excluir</button></td>
+            <td><button type="button" class="btn btn-danger excluir-btn" data-id="${item.id}">Excluir</button></td>
         `;
             // Adiciona o preço do item ao total
             total += item.price; // Adiciona o preço do item ao total
@@ -306,11 +315,14 @@ function atualizarTabela(itens) {
     });
 
     const excluirButtons = document.querySelectorAll('.excluir-btn');
-    excluirButtons.forEach((button, index) => {
-        button.addEventListener('click', () => {
-            excluirItem(index); // Chama a função excluirItem com o índice
-        });
+excluirButtons.forEach(button => {
+    button.addEventListener('click', (event) => {
+        const productId = event.target.dataset.id; // Obtém o ID do produto a partir do atributo data-id
+        if (confirm("Tem certeza de que deseja excluir este item?")) {
+            excluirItem(productId); // Chama a função excluirItem com o ID correto do produto a ser excluído
+        }
     });
+});
 
     // Mostra o total na barra de total
     const totalElement = document.getElementById('total');
