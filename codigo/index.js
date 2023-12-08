@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 alert("O nome deve conter apenas letras e espaços.");
             } else if (emailUtilizado) {
                 alert("Email já utilizado em outra conta.");
-            } else if (telefone.lenght != 11) {
+            } else if (telefone.length != 11) {
                 alert("O telefone deve ter ter exatos 11 números (incluindo DDD).");
             } else if (telefoneUtilizado) {
                 alert("Telefone já utilizado em outra conta.");
