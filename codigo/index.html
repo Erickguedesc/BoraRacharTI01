@@ -1,87 +1,72 @@
 <!DOCTYPE html>
 <html lang="pt-br" data-bs-theme="dark" class="h-100">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="img/logo.png">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <script type="module" src="index.js"></script>
-    <title>Bora Rachar - Cadastro</title>
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" href="img/logo.png">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script type="module" src="index.js"></script>
+        <title>Bora Rachar - Cadastro</title>
+    </head>
 
-<!--INICIO CABEÇALHO-->
-
-<body class="d-flex align-items-center bg-body-tertiary h-100">
-    <nav class="navbar navbar-dark bg-black w-100">
-        <div class="container-fluid">
-           <!--<a class="navbar-brand mx-3" href="mapa.html">
+    <!--INICIO CABEÇALHO-->
+    <body class="d-flex align-items-center bg-body-tertiary h-100">
+        <nav class="navbar navbar-dark bg-black w-100">
+            <div class="container-fluid">
+                <!--<a class="navbar-brand mx-3" href="mapa.html">
+                    <button class="btn btn-outline-warning ms-3" type="button">Bora Rachar aonde?</button>
+                </a>--> 
                 <img src="img/logo.png" alt="logo" width="75px">
-                <button class="btn btn-outline-warning ms-3" type="button">Bora Rachar aonde?</button>
-            </a>--> 
-            <a href="login.html" class="btn btn-outline-primary me-3" type="submit">Entrar</a>
-        </div>
-    </nav>
-
-    <!--FIM CABEÇALHO-->
-
-    <!--INICIO DO FORMS-->
-
-    <main class="w-100 m-auto form-container">
-        <form id="cadastro">
-            <h1 class="h3 mb-3 text-center fw-normal">Crie uma conta!</h1>
-            <div class="form-floating mb-2">
-                <input type="text" class="form-control" required id="nomeCadastro" required placeholder="" />
-                <label for="nomeCadastro">Nome</label>
+                <a href="login.html" class="btn btn-outline-primary me-3" type="submit">Entrar</a>
             </div>
-            <div class="form-floating mb-2">
-                <input type="email" class="form-control" required id="emailCadastro" required placeholder="" />
-                <label for="emailCadastro">Email</label>
-            </div>
-            <div class="form-floating mb-2">
-                <input type="number" class="form-control" required id="telefoneCadastro" required placeholder="" />
-                <label for="telefoneCadastro">Telefone</label>
-            </div>
-            <div class="form-floating mb-2">
-                <input type="password" class="form-control" required id="senhaCadastro" required placeholder="" />
-                <label for="senhaCadastro">Senha</label>
-            </div>
-            <div class="form-floating mb-3">
-                <input type="password" class="form-control" required id="confirmarSenhaCadastro" required placeholder="" />
-                <label for="confirmarSenhaCadastro">Confirmar Senha</label>
-            </div>
+        </nav>
+        <!--FIM CABEÇALHO-->
 
-            <!-- Botões de Criar, limpar e excluir -->
-            <div class="mb-3">
-                <button type="submit" class="btn btn-primary w-100 py-2">Criar</button>
+        <!--INICIO DO FORMS-->
+        <main class="w-100 m-auto form-container">
+            <form id="cadastro">
+                <h1 class="h3 mb-3 text-center fw-normal">Crie uma conta!</h1>
+                <div class="form-floating mb-2">
+                    <input type="text" class="form-control" required id="nomeCadastro" required placeholder="" />
+                    <label for="nomeCadastro">Nome</label>
+                </div>
+                <div class="form-floating mb-2">
+                    <input type="email" class="form-control" required id="emailCadastro" required placeholder="" />
+                    <label for="emailCadastro">Email</label>
+                </div>
+                <div class="form-floating mb-2">
+                    <input type="number" class="form-control" required id="telefoneCadastro" required placeholder="" />
+                    <label for="telefoneCadastro">Telefone</label>
+                </div>
+                <div class="form-floating mb-2">
+                    <input type="password" class="form-control" required id="senhaCadastro" required placeholder="" />
+                    <label for="senhaCadastro">Senha</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" required id="confirmarSenhaCadastro" required placeholder="" />
+                    <label for="confirmarSenhaCadastro">Confirmar Senha</label>
+                </div>
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary w-100 py-2">Cadastrar</button>
+                </div>
+            </form>
+            <!--FIM DO FORMS-->
+
+            <div class="mb-3 text-center w-100 ">
+                <a href="login.html">Já possui uma conta? Faça login!</a>
             </div>
-            <div class="mb-3">
-                <button class="btn btn-primary w-100 py-2" onclick="Limpar()">Limpar</button>
+        </main>
+
+        <!-- Início do Rodapé -->
+        <footer>
+            <div>
+                <p>Todos os direitos reservados</p>
             </div>
-            <div class="mb-3">
-                <button class="btn btn-primary w-100 py-2" onclick="excluirConta()">Excluir</button>
-            </div>
-        </form>
-        <!--FIM DO FORMS-->
-
-        <div class="mb-3 text-center w-100 ">
-            <a href="login.html">Já possui uma conta? Faça login!</a>
-        </div>
-    </main>
-    <!--FIM BOTOES-->
-
-
-
-    <!-- Início do Rodapé -->
-    <footer>
-        <div>
-            <p>Todos os direitos reservados</p>
-        </div>
-    </footer>
-    <!-- Fim do Rodapé -->
-</body>
-
+        </footer>
+        <!-- Fim do Rodapé -->
+    </body>
 </html>

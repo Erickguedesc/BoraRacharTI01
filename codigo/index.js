@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const users = await response.json();
 
                     const requestBody = JSON.stringify({
-                        id: users.lenght + 1,
+                        id: users.length + 1,
                         name: nome,
                         password: senha,
                         email: email,
@@ -85,7 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         if (response.ok) {
                             alert('Cadastro realizado com sucesso!');
-                            localStorage.setItem('loggedInUser', users.lenght + 1);
+                            localStorage.setItem('loggedInUser', users.length + 1);
+                            window.location.href = 'login.html'; // ao fazer cadastro ir para pagina de login // 
+
+
                         } else {
                             console.error('Error while adding new user:', response.statusText);
                         }
@@ -104,46 +107,3 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
-
-// Funcão para limpar o formulário
-function Limpar() {
-    // Acesse os campos do formulário e redefina seus valores
-    document.getElementById("nome").value = "";
-    document.getElementById("email").value = "";
-    document.getElementById("telefone").value = "";
-    document.getElementById("senha").value = "";
-    document.getElementById("confirmarSenha").value = "";
-}
-
-// Função para o usuário excluir um email cadastrado anteriormente e solicitar uma senha para excluir esse email
-function excluirConta() {
-    const emailParaExcluir = prompt("Digite o email da conta que deseja excluir:");
-    if (emailParaExcluir === null) {
-        return; // O usuário cancelou a operação
-    }
-
-    const senhaParaExcluir = prompt("Digite a senha para confirmar a exclusão da conta:");
-    if (senhaParaExcluir === null) {
-        return; // O usuário cancelou a operação
-    }
-
-    // Verificar se o email está registrado no localStorage
-    const contaJSON = localStorage.getItem(emailParaExcluir);
-    if (contaJSON === null) {
-        alert("O email não está registrado. Nenhuma conta foi excluída.");
-        return;
-    }
-
-    // Converter a conta armazenada no localStorage de volta em um objeto
-    const conta = JSON.parse(contaJSON);
-
-    // Verificar se a senha fornecida coincide com a senha da conta
-    if (senhaParaExcluir !== conta.senha) {
-        alert("Senha incorreta. Nenhuma conta foi excluída.");
-        return;
-    }
-
-    // Se a senha estiver correta, exclua a conta do localStorage
-    localStorage.removeItem(emailParaExcluir);
-    alert("Conta excluída com sucesso.");
-}
