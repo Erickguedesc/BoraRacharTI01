@@ -1,31 +1,5 @@
-//MENU CONTA
-function menuToggle() {
-  const toggleMenu = document.getElementById("account-menu");
-  toggleMenu.classList.toggle("active");
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  const loggedInUser = localStorage.getItem('loggedInUser');
-  if (loggedInUser) {
-    const userId = parseInt(loggedInUser, 10);
-    fetchUser(userId).then((data) => {
-      user = data;
-      document.title = `Bora Rachar - Conta de ${user.name}`;
-    });
-  } else {
-    console.error('No user data found.');
-  }
-
-  document.getElementById("account-button").addEventListener("click", () => {
-    menuToggle();
-  });
-});
-
-//MENU CONTA
-
-
 // Acessando a url da API server
-const apiURL = 'https://jsonserver-bora-rachar.juliamedeiros7.repl.co/';
+const apiURL = 'https://jsonserver-bora-rachar.juliamedeiros7.repl.co';
 
 async function fetchUser(id) {
   try {
@@ -38,6 +12,33 @@ async function fetchUser(id) {
 }
 
 let user = [];
+
+
+//MENU CONTA
+function menuToggle() {
+  const toggleMenu = document.getElementById("account-menu");
+  toggleMenu.classList.toggle("active");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const loggedInUser = localStorage.getItem('loggedInUser');
+  if (loggedInUser) {
+    const userId = parseInt(loggedInUser, 10);
+    fetchUser(userId).then((data) => {
+      user = data;
+      document.getElementById("account-avatar").setAttribute("src", `${user.avatar}`);
+      document.getElementById("account-name").textContent = user.name;
+    });
+  } else {
+    console.error('No user data found.');
+  }
+
+  document.getElementById("account-button").addEventListener("click", () => {
+    menuToggle();
+  });
+});
+
+//MENU CONTA
 
 
 // Recebe mensagem  do  usuario

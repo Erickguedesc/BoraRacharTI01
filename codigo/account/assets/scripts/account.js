@@ -28,6 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
         fetchUser(userId).then((data) => {
             user = data;
             document.title = `Bora Rachar - Conta de ${user.name}`;
+            document.getElementById("account-avatar").setAttribute("src", `${user.avatar}`);
+            document.getElementById("account-name").textContent = user.name;
             updateAlbumDetails(user);
         });
     } else {

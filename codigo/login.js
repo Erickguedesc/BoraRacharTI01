@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const userId = userData[0].id;
                     localStorage.setItem('loggedInUser', userId);
                     alert("Login realizado com sucesso!");
-                    window.location.href = 'divisions/divisions.html';
+                    window.location.href = 'groups/groups.html';
                 } else {
                     alert("Email e/ou senha inválido/s.");
                 }

@@ -1,4 +1,4 @@
-const apiURL = 'https://jsonserver-bora-rachar.juliamedeiros7.repl.co/';
+const apiURL = 'https://jsonserver-bora-rachar.juliamedeiros7.repl.co';
 
 let user = [];
 
@@ -106,10 +106,6 @@ function editMember (formButton) {
     newMemberForm.querySelector(".edit-form-button-container").classList.add("d-none");
 }
 
-function generateLink(group, groupShareLink) {
-    return `https://borarachar.vercel.app/groups/${Math.random().toString(36).substring(2,8)}/${group}/${groupShareLink}`;
-}
-
 function menuToggle() {
     const toggleMenu = document.getElementById("account-menu");
     toggleMenu.classList.toggle("active");
@@ -124,6 +120,8 @@ document.addEventListener("DOMContentLoaded", () => {
         fetchUser(userId).then((data) => {
             user = data;
             document.title = `Bora Rachar - Grupos de ${user.name}`;
+            document.getElementById("account-avatar").setAttribute("src", `${user.avatar}`);
+            document.getElementById("account-name").textContent = user.name;
         });
     } else {
         console.error('No user data found.');
@@ -139,18 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("account-button").addEventListener("click", () => {
         menuToggle();
-    });
-
-    document.getElementById("generate-group-link").addEventListener("click", () => {
-        const shareLinkInput = document.getElementById("shareLink");
-        const shareLink = generateLink();
-        shareLinkInput.value = shareLink;
-    });
-
-    document.getElementById("enter-group-button").addEventListener("click", () => {
-        if (document.getElementById("enter-group-input").value.trim()) {
-            alert("Você entrou em um novo grupo!");
-        }
     });
 
 
