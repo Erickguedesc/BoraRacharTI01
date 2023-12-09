@@ -1,3 +1,5 @@
+window.jsPDF = window.jspdf.jsPDF;
+
 async function fetchUser(id) {
     try {
         const response = await fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/users/${id}`);
@@ -22,7 +24,7 @@ function criarOpcoesSelectComMembrosDoGrupo(membrosDoGrupo) {
     optionTodos.value = 'todos';
     optionTodos.textContent = 'Membros';
     select.appendChild(optionTodos);
-    
+
     membrosDoGrupo.forEach(membro => {
         const option = document.createElement('option');
         option.value = membro;
@@ -31,7 +33,7 @@ function criarOpcoesSelectComMembrosDoGrupo(membrosDoGrupo) {
     });
 }
 
-// Função para buscar a lista de membros a partir do arquivo JSON e exibi-los
+// Função para buscar a lista de membros do grupo
 function loadMembersDoGrupo(membrosDoGrupo) {
     const dividirComDiv = document.getElementById('dividirCom');
 
@@ -50,49 +52,6 @@ function loadMembersDoGrupo(membrosDoGrupo) {
 
         dividirComDiv.appendChild(label);
     });
-}
-
-// Função para adicionar a taxa de serviço no servidor
-function adicionarTaxa() {
-    const produtoValor = document.getElementById('produtoValor').value / 100;
-
-    // Obter as pessoas selecionadas
-    const pessoasSelecionadas = [];
-    const checkboxes = document.querySelectorAll('#dividirCom input[type="checkbox"]');
-    checkboxes.forEach(checkbox => {
-        if (checkbox.checked) {
-            pessoasSelecionadas.push(checkbox.value);
-        }
-    });
-
-    if (!produtoNome || !produtoValor || pessoasSelecionadas.length === 0) {
-        alert("Preencha todos os campos!");
-        return;
-    }
-
-    const novoItem = {
-        id: 0,
-        name: "Taxa de serviço",
-        price: parseFloat(produtoValor),
-        members: pessoasSelecionadas
-    };
-
-    // Enviar o novo item para o servidor
-    fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(novoItem),
-    })
-        .then(response => response.json())
-        .then(data => {
-            // Limpar o formulário após o envio bem-sucedido
-            limparFormulario();
-            // Carregar novamente os itens do servidor após adicionar um novo
-            carregarItensDoServidor();
-        })
-        .catch(error => console.error('Erro:', error));
 }
 
 // Função para limpar o formulário após o envio
@@ -144,11 +103,6 @@ function adicionarItem(idGrupo) {
             limparFormulario();
             // Carregar novamente os itens do servidor após adicionar um novo
             carregarItensDoServidor();
-            // Verifique se há uma taxa de serviço definida
-            const taxaDeServico = parseFloat(document.getElementById('taxaDeServico').value);
-            if (!isNaN(taxaDeServico)) {
-                adicionarTaxaDeServico(taxaDeServico, pessoasSelecionadas);
-            }
 
             // Chama a função para excluir o item usando o ID retornado pelo servidor
             if (confirm("Deseja excluir este item recém-adicionado?")) {
@@ -261,11 +215,15 @@ async function excluirItem(itemId) {
 function atualizarTabela(itens) {
     const tabela = document.getElementById('tabela');
     const tbody = tabela.querySelector('tbody');
+
     tbody.innerHTML = '';
     const filtroMembro = document.querySelector('#filtroMembro').value;
 
+    const linhaComanda = document.getElementById('textComanda');
+    linhaComanda.textContent = filtroMembro !== 'todos' ? `Baixar comanda de ${filtroMembro}` : 'Baixar comanda';
+
     let total = 0; // Inicializa o total como zero
-    let totalPorMembro = {}; // Inicializa o total de taxa de serviço por membro
+    let totalPorMembro = {};
 
     tbody.innerHTML = '';
     itens.forEach((item, index) => {
@@ -304,6 +262,19 @@ function atualizarTabela(itens) {
         }
     });
 
+    // Mostra o total na barra de total
+    const totalElement = document.getElementById('total');
+
+    if (filtroMembro !== 'todos') {
+        const totalFiltrado = Object.keys(totalPorMembro)
+            .filter(member => member === filtroMembro)
+            .reduce((acc, member) => acc + totalPorMembro[member], 0);
+
+        totalElement.textContent = `R$ ${totalFiltrado.toFixed(2)}`;
+    } else {
+        totalElement.textContent = `R$ ${total.toFixed(2)}`;
+    }
+
     // Adicionando os event listeners para os botões de edição e exclusão
     const editarButtons = document.querySelectorAll('.editar-btn');
     editarButtons.forEach((button, index) => {
@@ -322,21 +293,45 @@ function atualizarTabela(itens) {
         });
     });
 
-    // Mostra o total na barra de total
-    const totalElement = document.getElementById('total');
-
-    if (filtroMembro !== 'todos') {
-        const totalFiltrado = Object.keys(totalPorMembro)
-            .filter(member => member === filtroMembro)
-            .reduce((acc, member) => acc + totalPorMembro[member], 0);
-
-        totalElement.textContent = `R$ ${totalFiltrado.toFixed(2)}`;
-    } else {
-        totalElement.textContent = `R$ ${total.toFixed(2)}`;
-    }
-
     // Exibe os totais individuais por membro
     console.log(totalPorMembro); // Aqui você pode exibir ou usar os totais individuais por membro como preferir
+}
+
+function gerarPDF() {
+    const filtroMembro = document.querySelector('#filtroMembro').value;
+    const doc = new jsPDF();
+    let nomeArquivoPDF = `Comanda-${filtroMembro}.pdf`;
+
+    const tabela = document.getElementById('tabela');
+    const linhas = tabela.querySelectorAll('tbody tr');
+    let y = 20; // Posição inicial do texto no PDF
+
+    doc.setFontSize(20);
+    doc.text(`Comanda - ${filtroMembro}`, 10, 10); 
+
+    doc.setFontSize(12);
+    linhas.forEach((linha, index) => {
+        const colunas = linha.querySelectorAll('td');
+
+        const nomeProduto = colunas[1].textContent;
+        const valorProduto = colunas[2].textContent;
+        const membros = colunas[3].textContent;
+
+        // Adiciona informações do produto como texto ao PDF
+        doc.text(`Produto ${index + 1}: ${nomeProduto}`, 10, y);
+        y += 10;
+        doc.text(`Valor: ${valorProduto}`, 10, y);
+        y += 10;
+        doc.text(`Dividido com: ${membros}`, 10, y);
+        y += 20; // Espaço entre cada conjunto de informações
+    });
+
+    const total = document.getElementById('total').textContent;
+
+    // Adiciona o total ao final do PDF
+    doc.text(`Total: ${total}`, 10, y);
+
+    doc.save(nomeArquivoPDF); // Salva o arquivo PDF com o nome personalizado
 }
 
 // Função para carregar itens do servidor e atualizar a tabela
@@ -348,54 +343,6 @@ function carregarItensDoServidor(idGrupo) {
         })
         .catch(error => console.error('Erro:', error));
 }
-
-
-document.getElementById("adicionarServiceCharge").addEventListener("click", () => {
-    const taxaDeServicoInput = document.getElementById('taxa');
-    const taxaDeServico = taxaDeServicoInput.value;
-
-    if (taxaDeServico.trim() === '') {
-        alert("Insira um valor para a taxa de serviço!");
-        return;
-    }
-
-    const valorDaTaxa = parseFloat(taxaDeServico);
-    if (isNaN(valorDaTaxa) || valorDaTaxa <= 0) {
-        alert("Insira um valor válido para a taxa de serviço!");
-        return;
-    }
-
-    // Convertendo a porcentagem para o valor decimal
-    const taxaDecimal = valorDaTaxa / 100;
-
-    // Simulando o envio da taxa de serviço para um servidor
-    const endpoint = 'https://jsonserver-bora-rachar.juliamedeiros7.repl.co/groups/1'; // Endpoint do servidor
-    fetch(endpoint, {
-        method: 'PATCH', // Método PATCH para atualizar os dados
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ serviceCharge: taxaDecimal }) // Envia a taxa de serviço no corpo da requisição
-    })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Erro ao enviar a taxa de serviço.'); // Tratamento de erro
-            }
-            return response.json();
-        })
-        .then(data => {
-            // Se a resposta for bem-sucedida, você pode tratar a resposta ou fazer outras operações necessárias
-            console.log('Taxa de serviço atualizada:', data);
-            const serviceChargeButton = document.getElementById('service-charge');
-            serviceChargeButton.textContent = `${valorDaTaxa.toFixed(1)}%`;
-            serviceChargeButton.classList.remove('btn-outline-light');
-            serviceChargeButton.disabled = true;
-        })
-        .catch(error => {
-            console.error('Erro:', error.message); // Tratamento de erro
-            alert('Ocorreu um erro ao enviar a taxa de serviço.');
-        });
-});
 
 // Função para obter o grupo por ID
 async function getGroupById(id) {
@@ -434,7 +381,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const idGrupo = localStorage.getItem('idGroup'); // Recuperando o id do grupo
-
+    
     if (idGrupo) {
         console.log('ID do Grupo:', idGrupo);
         const grupoEncontrado = await getGroupById(idGrupo); // Função para obter o grupo por ID
@@ -462,6 +409,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.getElementById("account-button").addEventListener("click", () => {
         menuToggle();
+    });
+
+    document.getElementById('baixar').addEventListener('click', function() {
+        gerarPDF(); // Chama a função gerarPDF() quando o botão for clicado
     });
 
     document.querySelector('#filtroMembro').addEventListener('change', () => {
