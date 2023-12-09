@@ -433,7 +433,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.error('No user data found.');
     }
 
-    const idGrupo = 1; // Recuperando o id do grupo
+    const idGrupo = localStorage.getItem('idGroup'); // Recuperando o id do grupo
 
     if (idGrupo) {
         console.log('ID do Grupo:', idGrupo);
