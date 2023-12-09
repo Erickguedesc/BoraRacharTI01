@@ -1,60 +1,38 @@
-// Função para buscar a lista de membros a partir do JSON Server
-async function fetchMembersFromServer() {
-    try {
-        const response = await fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/users');
-        const data = await response.json();
-        return data;
-    } catch (error) {
-        console.error('Erro ao buscar os dados: ', error);
-    }
-}
-
 // Função para criar dinamicamente as opções do select com base nos membros obtidos
-async function criarOpcoesSelect() {
+function criarOpcoesSelectComMembrosDoGrupo(membrosDoGrupo) {
     const select = document.getElementById('filtroMembro');
 
-    // Obtenha os membros do servidor
-    const membros = await fetchMembersFromServer();
+    // Limpa as opções do select antes de adicionar as novas
+    select.innerHTML = '';
 
-    // Crie as opções com base nos membros obtidos
-    membros.forEach((membro) => {
+    membrosDoGrupo.forEach(membro => {
         const option = document.createElement('option');
-        option.value = membro.name;
-        option.text = membro.name;
+        option.value = membro;
+        option.textContent = membro;
         select.appendChild(option);
     });
 }
 
-// Chame a função para criar as opções do select
-criarOpcoesSelect();
-
 // Função para buscar a lista de membros a partir do arquivo JSON e exibi-los
-async function loadMembers() {
-    try {
-        const data = await fetchMembersFromServer();
+function loadMembersDoGrupo(membrosDoGrupo) {
+    const dividirComDiv = document.getElementById('dividirCom');
 
-        const dividirComDiv = document.getElementById('dividirCom');
+    // Limpa o conteúdo antes de adicionar os novos membros do grupo
+    dividirComDiv.innerHTML = '';
 
-        // Iterar pelos dados do JSON e criar elementos HTML
-        data.forEach(membro => {
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.value = membro.name;
-            checkbox.id = membro.name;
+    membrosDoGrupo.forEach(membro => {
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = membro;
+        checkbox.id = membro;
 
-            const label = document.createElement('label');
-            label.appendChild(checkbox);
-            label.appendChild(document.createTextNode(membro.name));
+        const label = document.createElement('label');
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(membro));
 
-            dividirComDiv.appendChild(label);
-        });
-    } catch (error) {
-        console.error('Erro ao buscar e exibir os dados: ', error);
-    }
+        dividirComDiv.appendChild(label);
+    });
 }
-
-// Chame a função para buscar e exibir os membros quando necessário
-loadMembers();
 
 // Função para adicionar a taxa de serviço no servidor
 function adicionarTaxa() {
@@ -109,7 +87,7 @@ function limparFormulario() {
 }
 
 // Função para adicionar um novo item no servidor
-function adicionarItem() {
+function adicionarItem(idGrupo) {
     const produtoNome = document.getElementById('produtoNome').value;
     const produtoValor = document.getElementById('produtoValor').value;
 
@@ -122,15 +100,16 @@ function adicionarItem() {
         }
     });
 
-    if (!produtoNome || !produtoValor || pessoasSelecionadas.length === 0) {
-        alert("Preencha todos os campos!");
+    if (!produtoNome || !produtoValor || pessoasSelecionadas.length === 0 || !idGrupo) {
+        alert("Preencha todos os campos e selecione um grupo!");
         return;
     }
 
     const novoItem = {
         name: produtoNome,
         price: parseFloat(produtoValor),
-        members: pessoasSelecionadas
+        members: pessoasSelecionadas,
+        idGroup: idGrupo // Adiciona o id do grupo ao novo item
     };
 
     // Enviar o novo item para o servidor
@@ -160,6 +139,7 @@ function adicionarItem() {
         })
         .catch(error => console.error('Erro:', error));
 }
+
 
 // Função para editar um item no servidor JSON
 function editarItem(index) {
@@ -315,14 +295,14 @@ function atualizarTabela(itens) {
     });
 
     const excluirButtons = document.querySelectorAll('.excluir-btn');
-excluirButtons.forEach(button => {
-    button.addEventListener('click', (event) => {
-        const productId = event.target.dataset.id; // Obtém o ID do produto a partir do atributo data-id
-        if (confirm("Tem certeza de que deseja excluir este item?")) {
-            excluirItem(productId); // Chama a função excluirItem com o ID correto do produto a ser excluído
-        }
+    excluirButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+            const productId = event.target.dataset.id; // Obtém o ID do produto a partir do atributo data-id
+            if (confirm("Tem certeza de que deseja excluir este item?")) {
+                excluirItem(productId); // Chama a função excluirItem com o ID correto do produto a ser excluído
+            }
+        });
     });
-});
 
     // Mostra o total na barra de total
     const totalElement = document.getElementById('total');
@@ -342,14 +322,15 @@ excluirButtons.forEach(button => {
 }
 
 // Função para carregar itens do servidor e atualizar a tabela
-function carregarItensDoServidor() {
-    fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products')
+function carregarItensDoServidor(idGrupo) {
+    fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products?idGrupo=${idGrupo}`)
         .then(response => response.json())
         .then(data => {
             atualizarTabela(data); // Atualizar a tabela com os dados recebidos do servidor
         })
         .catch(error => console.error('Erro:', error));
 }
+
 
 document.getElementById("adicionarServiceCharge").addEventListener("click", () => {
     const taxaDeServicoInput = document.getElementById('taxa');
@@ -398,18 +379,17 @@ document.getElementById("adicionarServiceCharge").addEventListener("click", () =
         });
 });
 
-// Evento para adicionar um novo item ao clicar no botão
-document.getElementById('adicionar').addEventListener('click', adicionarItem);
-
-// Event listener para o filtro de membro
-document.querySelector('#filtroMembro').addEventListener('change', () => {
-    carregarItensDoServidor(); // Recarrega os itens ao alterar o filtro
-});
-
-// Event listener para carregar os itens ao carregar a página
-document.addEventListener('DOMContentLoaded', () => {
-    carregarItensDoServidor();
-});
+// Função para obter o grupo por ID
+async function getGroupById(id) {
+    try {
+        const response = await fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/groups');
+        const groups = await response.json();
+        return groups.find(grupo => grupo.id === parseInt(id, 10));
+    } catch (error) {
+        console.error('Erro ao buscar grupos:', error);
+        return null;
+    }
+}
 
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -420,7 +400,8 @@ function menuToggle() {
 }
 //MENU CONTA
 
-document.addEventListener("DOMContentLoaded", () => {
+// Event listener para carregar os itens ao carregar a página
+document.addEventListener("DOMContentLoaded", async () => {
     const loggedInUser = localStorage.getItem('loggedInUser');
     if (loggedInUser) {
         const userId = parseInt(loggedInUser, 10);
@@ -432,7 +413,39 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error('No user data found.');
     }
 
+    const idGrupo = localStorage.getItem('idGroup'); // Recuperando o id do grupo
+
+    if (idGrupo) {
+        console.log('ID do Grupo:', idGrupo);
+        const grupoEncontrado = await getGroupById(idGrupo); // Função para obter o grupo por ID
+
+        if (grupoEncontrado) {
+            console.log('Grupo encontrado:', grupoEncontrado);
+            const membrosDoGrupo = grupoEncontrado.members;
+            console.log('Membros do grupo:', membrosDoGrupo);
+            // Agora você pode usar membrosDoGrupo como necessário
+            criarOpcoesSelectComMembrosDoGrupo(membrosDoGrupo); // Exemplo de função que utiliza membros do grupo
+            loadMembersDoGrupo(membrosDoGrupo); // Exemplo de função que utiliza membros do grupo
+
+            //
+            const botaoAdicionar = document.getElementById('adicionar'); // Supondo que haja um botão "Adicionar" na sua interface
+            botaoAdicionar.addEventListener('click', () => {
+                adicionarItem(idGrupo); // Chama adicionarItem() passando o idGrupo
+            });
+
+        } else {
+            console.log('Grupo não encontrado com o ID:', idGrupo);
+        }
+    } else {
+        console.log('Nenhum ID de Grupo encontrado no Local Storage.');
+    }
+
     document.getElementById("account-button").addEventListener("click", () => {
         menuToggle();
     });
+
+    document.querySelector('#filtroMembro').addEventListener('change', () => {
+        carregarItensDoServidor(idGrupo); // Recarrega os itens ao alterar o filtro
+    });
+    carregarItensDoServidor(idGrupo);
 });
