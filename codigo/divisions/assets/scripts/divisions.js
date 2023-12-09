@@ -1,3 +1,15 @@
+async function fetchUser(id) {
+    try {
+        const response = await fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/users/${id}`);
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error fetching JSON::', error);
+    }
+}
+
+let user = [];
+
 // Função para buscar a lista de membros a partir do JSON Server
 async function fetchMembersFromServer() {
     try {
@@ -426,7 +438,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const userId = parseInt(loggedInUser, 10);
         fetchUser(userId).then((data) => {
             user = data;
-            document.title = `Bora Rachar - Grupos de ${user.name}`;
+            document.title = `Bora Rachar - Divisões de ${user.name}`;
+            document.getElementById("account-avatar").setAttribute("src", `${user.avatar}`);
+            document.getElementById("account-name").textContent = user.name;
         });
     } else {
         console.error('No user data found.');

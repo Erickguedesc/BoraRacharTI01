@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         password: senha,
                         email: email,
                         phone: telefone,
-                        avatar: "",
+                        avatar: "https://cdn-icons-png.flaticon.com/512/6017/6017051.png",
                         mensage: ""
                     });
 

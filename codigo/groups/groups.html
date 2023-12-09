@@ -35,10 +35,10 @@
                     </ul>
                     <div id="account" class="me-3">
                         <div id="account-button">
-                            <img src="https://dev-to-uploads.s3.amazonaws.com/i/6lrxzvpfivtih7rbd0s5.jpg"/>
+                            <img id="account-avatar"/>
                         </div>
                         <div id="account-menu">
-                            <h3>João Personaço</h3>
+                            <h3 id="account-name"></h3>
                             <ul class="ps-0">
                                 <li>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
@@ -77,20 +77,6 @@
                 </button>
             </div>
 
-            <div id="enter-group-container" class="ms-auto mt-4">
-                <form id="enter-group">
-                    <label for="enter-group-input" class="mb-2">Entrar em um grupo através de link compartilhado:</label>
-                    <div class="container-fluid">
-                        <div class="row">
-                            <input type="text" id="enter-group-input" class="col-9" placeholder="Insira aqui o link" required>
-                            <div class="col-3 ps-2">
-                                <button id="enter-group-button" class="btn btn-success w-100" type="submit">Entrar</button>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
-
             <ul id="groups-list">
                 <!--Generated groups will be appended here-->
             </ul>
@@ -101,39 +87,6 @@
                 <p>Todos os direitos reservados</p>
             </div>
         </footer>
-
-        <div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="shareModalLabel">Compartilhar grupo</h5>
-                        <button type="button" class="bg-transparent border-0" data-bs-dismiss="modal" aria-bs-label="Close">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24">
-                                <path d="M256-181.912 181.912-256l224-224-224-224L256-778.088l224 224 224-224L778.088-704l-224 224 224 224L704-181.912l-224-224-224 224Z"/>
-                            </svg>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <p>Compartilhe através do link:</p>
-                        <input type="text" id="shareLink" class="form-control" readonly placeholder="O link para o grupo será gerado aqui">
-                        <hr>
-                        <p>Modos de acesso:</p>
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="accessMode" id="viewMode" checked>
-                            <label class="form-check-label" for="viewMode">Leitor</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="accessMode" id="editMode">
-                            <label class="form-check-label" for="editMode">Editor</label>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-                        <button type="button" id="generate-group-link" class="btn btn-primary">Gerar link</button>
-                    </div>
-                </div>
-            </div>
-        </div>
 
     </body>
 </html>
