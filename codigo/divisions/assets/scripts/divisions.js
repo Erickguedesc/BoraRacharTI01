@@ -17,6 +17,12 @@ function criarOpcoesSelectComMembrosDoGrupo(membrosDoGrupo) {
     // Limpa as opções do select antes de adicionar as novas
     select.innerHTML = '';
 
+    // Adiciona a opção "Membros" como o primeiro elemento
+    const optionTodos = document.createElement('option');
+    optionTodos.value = 'todos';
+    optionTodos.textContent = 'Membros';
+    select.appendChild(optionTodos);
+    
     membrosDoGrupo.forEach(membro => {
         const option = document.createElement('option');
         option.value = membro;
@@ -427,7 +433,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.error('No user data found.');
     }
 
-    const idGrupo = localStorage.getItem('idGroup'); // Recuperando o id do grupo
+    const idGrupo = 1; // Recuperando o id do grupo
 
     if (idGrupo) {
         console.log('ID do Grupo:', idGrupo);
