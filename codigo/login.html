@@ -31,9 +31,11 @@
                 <label for="emailLogin">E-mail</label>
             </div>
 
-            <div class="form-floating">
+            <div class="form-floating mb-2">
                 <input type="password" class="form-control my-1" id="senhaLogin" required placeholder=" " />
                 <label for="senhaLogin">Senha</label>
+                 <!-- Campo para alternar a visibilidade da senha -->
+                 <input type="checkbox" onclick="toggleVisibilidadeSenha()"> Mostrar Senha
             </div>
 
             <button type="submit" class="btn btn-primary w-100 py-2">Entrar</button>
@@ -44,10 +46,22 @@
     </main>
 
     <footer>
+        
         <div>
             <p>Todos os direitos reservados</p>
         </div>
     </footer>
+
+      <!--  para alternar a visibilidade da senha -->
+      
+      <script>
+        function toggleVisibilidadeSenha() {
+            var senhaInput = document.getElementById("senhaLogin");
+            senhaInput.type = (senhaInput.type === "password") ? "text" : "password";
+        }
+    </script>
+
+
 </body>
 
 </html>
