@@ -45,6 +45,7 @@ function loadUserGroup (groupsList, group, uniqueMemberIdCounter) {
         selectMember (member, newMemberForm);
         uniqueMemberIdCounter++;
     }
+    return uniqueMemberIdCounter;
 }
 
 let groups = [];
@@ -173,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
             fetchGroups().then((groupsData) => {
                 for (let group of groupsData) {
                     if (group.members.includes(user.name)) {
-                        loadUserGroup(groupsList, group, uniqueMemberIdCounter);
+                        uniqueMemberIdCounter = loadUserGroup(groupsList, group, uniqueMemberIdCounter);
                         uniqueGroupIdCounter++;
                     }
                 }
