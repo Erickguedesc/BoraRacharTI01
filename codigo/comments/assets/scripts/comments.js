@@ -11,7 +11,10 @@ async function fetchUser(id) {
   }
 }
 
+
+
 let user = [];
+let users = [];
 
 
 //MENU CONTA
@@ -25,9 +28,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (loggedInUser) {
     const userId = parseInt(loggedInUser, 10);
     fetchUser(userId).then((data) => {
+      console.log(userId)
       user = data;
+      
       document.getElementById("account-avatar").setAttribute("src", `${user.avatar}`);
       document.getElementById("account-name").textContent = user.name;
+      criaCardPrimeiro();
+      criaCardClick();
     });
   } else {
     console.error('No user data found.');
@@ -41,27 +48,27 @@ document.addEventListener("DOMContentLoaded", () => {
 //MENU CONTA
 
 
-// Recebe mensagem  do  usuario
-// Obtém o elemento do botão
+// Recebe mensagem do usuário
 const botao = document.getElementById("botao");
 
 // Adiciona um evento de clique ao botão
 botao.addEventListener("click", () => {
   // Obtém a mensagem do usuário
   const comment = document.getElementById("mensagem").value;
+  
+  // Cria objeto usuarioFicticio
+  let usuarioFicticio = {
+    "name": `${user.name}`,
+    "avatar": "https://cdn-icons-png.flaticon.com/512/6017/6017051.png",
+    "mensagem": comment,
+  };
 
-  //Passa mensagem do usuario  para  objeto  usuarioFicticio
-  usuarioFicticio.mensagem = comment;
-  console.log(usuarioFicticio.mensagem);
-
+  // Chama a função para criar o card
+  criaCardClick(usuarioFicticio);
 });
 
-// Cria objeto usuario
-var usuarioFicticio = {
-  "name": "Cristina",
-  "imagem": "https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(4).webp",
-  "mensagem": comment,
-};
+
+
 
 // Apaga campo de comentário após clicar em "Adicionar comentário"
 document.getElementById("botao").addEventListener("click", () => {
@@ -70,12 +77,63 @@ document.getElementById("botao").addEventListener("click", () => {
 });
 
 
-// Adiciona um contador
-let contador = 0;
-document.getElementById("botao").addEventListener("click", () => {
+async function fetchUsers() {
+  try {
+    const response = await fetch(`${apiURL}/users`);
+    const data = await response.json();
+    console.log(data);
+    return data;
+
+  } catch (error) {
+    console.error('Error fetching JSON:', error);
+    throw error; // Rejeita a promise em caso de erro
+  }
+}
+
+
+// Função criar cards com os comentários de todos os usuários que tem no json server
+async function criaCardPrimeiro() {
+  try {
+    const users = await fetchUsers(); // Chama a função fetchUsers para obter os dados
+
+    users.forEach((user) => {
+      // Verifica se a propriedade "mensage" não está vazia
+      if (user.mensage.trim() !== "") {
+        // Cria um novo elemento div para o card
+        var novoComentario = document.createElement("div");
+        novoComentario.className = "card mb-4";
+
+        // Monta o HTML do card com base nos dados do usuário
+        novoComentario.innerHTML = `
+          <div class="card-body">
+            <p>${user.mensage}</p>
+            <div class="d-flex justify-content-between">
+              <div class="d-flex flex-row align-items-center">
+                <img src="${user.avatar}" alt="avatar" width="25" height="25" />
+                <p class="small mb-0 ms-2">${user.name}</p>
+                <div class="deletar">
+                  <button type="button" class="btn btn-secondary btn-sm btn-deletar">Deletar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Adiciona o novo elemento ao contêiner na página
+        document.getElementById("comment").appendChild(novoComentario);
+      }
+    });
+  } catch (error) {
+    console.error('Error creating cards:', error);
+  }
+}
+
+// Função cria card quando o usuário logado escreve uma nova mensagem
+function criaCardClick(usuarioFicticio) {
+  let contador = 0;
   contador++;
 
-  // Chama a função para adicionar o elemento quando a página é carregada
+  // Cria um novo elemento div para o card
   var novoComentario = document.createElement("div");
   novoComentario.className = "card mb-4";
   novoComentario.id = `card-${contador}`;
@@ -85,7 +143,7 @@ document.getElementById("botao").addEventListener("click", () => {
       <p>${usuarioFicticio.mensagem}</p>
       <div class="d-flex justify-content-between">
         <div class="d-flex flex-row align-items-center">
-          <img src="${usuarioFicticio.imagem}" alt="avatar" width="25" height="25" />
+          <img src="${usuarioFicticio.avatar}" alt="avatar" width="25" height="25" />
           <p class="small mb-0 ms-2">${usuarioFicticio.name}</p>
           <div class="deletar">
             <button type="button" class="btn btn-secondary btn-sm btn-deletar">Deletar</button>
@@ -97,7 +155,7 @@ document.getElementById("botao").addEventListener("click", () => {
 
   // Adiciona o novo elemento ao contêiner na página
   document.getElementById("comment").appendChild(novoComentario);
-});
+}
 
 // Função para deletar o comentário pelo ID do card
 document.getElementById("comment").addEventListener("click", (event) => {
