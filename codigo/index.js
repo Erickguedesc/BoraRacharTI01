@@ -1,6 +1,8 @@
 const apiURL = 'https://jsonserver-bora-rachar.juliamedeiros7.repl.co';
 
 document.addEventListener("DOMContentLoaded", () => {
+    localStorage.setItem('loggedInUser', '');
+
     document.addEventListener("submit", async (event) => {
         const cadastro = document.getElementById("cadastro");
 
@@ -107,3 +109,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+function toggleVisibilidadeSenha() {
+    var senhaInput = document.getElementById("senhaCadastro");
+    var confirmarSenhaInput = document.getElementById("confirmarSenhaCadastro");
+
+    if (senhaInput.type === "password") {
+        senhaInput.type = "text";
+        confirmarSenhaInput.type = "text";
+    } else {
+        senhaInput.type = "password";
+        confirmarSenhaInput.type = "password";
+    }
+}

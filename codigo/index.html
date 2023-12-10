@@ -13,20 +13,17 @@
         <title>Bora Rachar - Cadastro</title>
     </head>
 
-<!--INICIO CABEÇALHO-->
-
-<body class="d-flex align-items-center bg-body-tertiary h-100">
-    <nav class="navbar navbar-dark bg-black w-100">
-        <div class="container-fluid">
-                <img src="img/logo.png" alt="logo" width="75px">
-              
-            <a href="login.html" class="btn btn-outline-primary me-3" type="submit">Entrar</a>
-        </div>
-    </nav>
-
-    <!--FIM CABEÇALHO-->
-
-
+    <body class="d-flex align-items-center bg-body-tertiary h-100">
+        <!--INICIO CABEÇALHO-->
+        <nav class="navbar navbar-dark bg-black w-100">
+            <div class="container-fluid">
+                <a class="navbar-brand mx-3" href="#">
+                    <img src="img/logo.png" alt="logo" width="75px">
+                </a>
+                <a href="login.html" class="btn btn-outline-primary me-3" type="submit">Entrar</a>
+            </div>
+        </nav>
+        <!--FIM CABEÇALHO-->
 
         <!--INICIO DO FORMS-->
         <main class="w-100 m-auto form-container">
@@ -51,8 +48,8 @@
                 <div class="form-floating mb-3">
                     <input type="password" class="form-control" required id="confirmarSenhaCadastro" required placeholder="" />
                     <label for="confirmarSenhaCadastro">Confirmar Senha</label>
-                     <!-- Campo para alternar a visibilidade da senha -->
-                 <input type="checkbox" onclick="toggleVisibilidadeSenha()"> Mostrar Senha
+                    <!-- Campo para alternar a visibilidade da senha -->
+                    <input type="checkbox" onclick="toggleVisibilidadeSenha()"> Mostrar Senha
                 </div>
                 <div class="mb-3">
                     <button type="submit" class="btn btn-primary w-100 py-2">Cadastrar</button>
@@ -71,21 +68,5 @@
             </div>
         </footer>
         <!-- Fim do Rodapé -->
-
-        <!--FUNCAO PARA MOSTRAR SENHA-->
-        <script>
-            function toggleVisibilidadeSenha() {
-                var senhaInput = document.getElementById("senhaCadastro");
-                var confirmarSenhaInput = document.getElementById("confirmarSenhaCadastro");
-    
-                if (senhaInput.type === "password") {
-                    senhaInput.type = "text";
-                    confirmarSenhaInput.type = "text";
-                } else {
-                    senhaInput.type = "password";
-                    confirmarSenhaInput.type = "password";
-                }
-            }
-        </script>
     </body>
 </html>

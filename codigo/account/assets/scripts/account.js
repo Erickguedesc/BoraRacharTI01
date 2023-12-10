@@ -1,6 +1,5 @@
 const apiURL = 'https://jsonserver-bora-rachar.juliamedeiros7.repl.co';
 
-
 async function fetchUser(id) {
     try {
         const response = await fetch(`${apiURL}/users/${id}`);
