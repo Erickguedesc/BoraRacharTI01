@@ -16,7 +16,7 @@ let memberItems = [];
 
 async function fetchUsers() {
     try {
-        const response = await fetch(`${apiURL}/users/`);
+        const response = await fetch(`${apiURL}/users`);
         const data = await response.json();
         return data;
     } catch (error) {
@@ -24,38 +24,62 @@ async function fetchUsers() {
     }
 }
 
+let userGroups = [];
+
+async function fetchGroups() {
+    try {
+        const response = await fetch(`${apiURL}/groups`);
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error fetching groups JSON:', error);
+    }
+}
+
+function loadUserGroup (groupsList, group, uniqueMemberIdCounter) {
+    createGroup(groupsList, group.id, group.name);
+    for (let member of group.members) {
+        const membersList = document.getElementById(`group${group.id}`).querySelector(".members-list");
+        addMember(membersList, uniqueMemberIdCounter);
+        const newMemberForm = document.getElementById(`member${uniqueMemberIdCounter}`).querySelector(".new-member");
+        selectMember (member, newMemberForm);
+        uniqueMemberIdCounter++;
+    }
+}
+
 let groups = [];
 
-function createGroup (groupsList, uniqueIdCounter) {
+function createGroup (groupsList, uniqueGroupIdCounter, groupName) {
     const group = document.createElement("li");
     group.className = "group list-group-item";
-    group.id = `group${uniqueIdCounter}`;
+    group.id = `group${uniqueGroupIdCounter}`;
     group.innerHTML = `
     <div>
-        <input type="text" placeholder="Nome do grupo" class="group-title form-control-dark fs-3">
+        <input type="text" placeholder="Nome do grupo" value="${groupName}" class="group-title form-control-dark fs-3">
     </div>
     <ul class="members-list list-group w-100">
         <!--Generated members will be appended here-->
     </ul>
     <div class="d-flex justify-content-evenly">
+    <button class="access-divisions btn btn-primary">Acessar despesas</button>
         <button class="add-member btn btn-secondary">Adicionar membro</button>
-        <button class="access-group btn btn-success">Acessar grupo</button>
+        <button class="save-group btn btn-success">Salvar grupo</button>
     </div>
     `;
     groupsList.appendChild(group);
 }
 
-function addMember (membersList, uniqueIdCounter) {
-    const uniqueId = `new-member-name${uniqueIdCounter}`;
+function addMember (membersList, uniqueMemberIdCounter) {
     const member = document.createElement("li");
     member.className = "member container-fluid list-group-item list-group-item-dark p-4 rounded";
+    member.id = `member${uniqueMemberIdCounter}`;
     member.innerHTML = `
     <form class="new-member container-fluid">
         <div class="select-member">
             <div class="row">
                 <div class="member-options-dropdown dropdown col-6 col col-sm-8 col-md-9">
-                    <button class="btn btn-secondary dropdown-toggle w-100" id="member-dropdown-button${uniqueId}" data-bs-toggle="dropdown" aria-expanded="false">Membros
-                        <div class="dropdown-menu dropdown-menu-dark member-options w-100" aria-labelledby="member-dropdown-button${uniqueId}">
+                    <button class="btn btn-secondary dropdown-toggle w-100" id="member-dropdown-button${uniqueMemberIdCounter}" data-bs-toggle="dropdown" aria-expanded="false">Membros
+                        <div class="dropdown-menu dropdown-menu-dark member-options w-100" aria-labelledby="member-dropdown-button${uniqueMemberIdCounter}">
                             <!--Get options from memberData.json-->
                         </div>
                     </button>
@@ -73,8 +97,8 @@ function addMember (membersList, uniqueIdCounter) {
 
         <div class="edit-member d-none">
             <div class="row">
-                <label class="col-4 col-sm-3 col-md-2" for="${uniqueId}">Nome: </label>
-                <input class="col-8 col-sm-9 col-md-8 member-name" disabled type="text" id="${uniqueId}" placeholder="Nome do membro">
+                <label class="col-4 col-sm-3 col-md-2" for="new-member-name${uniqueMemberIdCounter}">Nome: </label>
+                <input class="col-8 col-sm-9 col-md-8 member-name" disabled type="text" id="new-member-name${uniqueMemberIdCounter}" placeholder="Nome do membro">
                 <div class="col-12 col-md-2 edit-member-button-container">
                     <button class="btn btn-primary edit-member-button w-100" type="button">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
@@ -112,18 +136,14 @@ function loadMemberOptions(member) {
     });
 }
 
-function selectMember (formButton) {
-    const newMemberForm = formButton.closest(".new-member");
-
-    newMemberForm.querySelector(".member-name").value = formButton.textContent;
+function selectMember (newMember, newMemberForm) {
+    newMemberForm.querySelector(".member-name").value = newMember;
 
     newMemberForm.querySelector(".select-member").classList.add("d-none");
     newMemberForm.querySelector(".edit-member").classList.remove("d-none");
 }
 
-function editMember (formButton) {
-    const newMemberForm = formButton.closest(".new-member");
-
+function editMember (newMemberForm) {
     newMemberForm.querySelector(".member-name").value = "";
 
     newMemberForm.querySelector(".edit-member").classList.add("d-none");
@@ -138,14 +158,26 @@ function menuToggle() {
 document.addEventListener("DOMContentLoaded", () => {
     const groupsList = document.getElementById("groups-list");
 
+    let uniqueGroupIdCounter = 1;
+    let uniqueMemberIdCounter = 1;
+
     const loggedInUser = localStorage.getItem('loggedInUser');
     if (loggedInUser) {
         const userId = parseInt(loggedInUser, 10);
-        fetchUser(userId).then((data) => {
-            user = data;
+        fetchUser(userId).then((userData) => {
+            user = userData;
             document.title = `Bora Rachar - Grupos de ${user.name}`;
             document.getElementById("account-avatar").setAttribute("src", `${user.avatar}`);
             document.getElementById("account-name").textContent = user.name;
+
+            fetchGroups().then((groupsData) => {
+                for (let group of groupsData) {
+                    if (group.members.includes(user.name)) {
+                        loadUserGroup(groupsList, group, uniqueMemberIdCounter);
+                        uniqueGroupIdCounter++;
+                    }
+                }
+            });
         });
     } else {
         console.error('No user data found.');
@@ -155,18 +187,15 @@ document.addEventListener("DOMContentLoaded", () => {
         memberItems = data;
     });
 
-    let uniqueIdCounter = 0;
-
     document.getElementById("create-group-button").addEventListener("click", () => {
-        createGroup(groupsList, uniqueIdCounter);
+        createGroup(groupsList, uniqueGroupIdCounter, "");
         groups.push(document.querySelector("#groups-list .group:last-child"));
-        uniqueIdCounter++;
+        uniqueGroupIdCounter++;
     });
 
     document.getElementById("account-button").addEventListener("click", () => {
         menuToggle();
     });
-
 
     document.addEventListener("click", (event) => {
         if (event.target.classList.contains("add-member")) {
@@ -179,25 +208,102 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 groupInput.style.border = "none";
                 const membersList = event.target.closest(".group").querySelector(".members-list");
-                addMember(membersList, uniqueIdCounter);
-                uniqueIdCounter++;                
+                addMember(membersList, uniqueMemberIdCounter);
+                uniqueMemberIdCounter++;                
             }
         }
 
-        else if (event.target.classList.contains("access-group")) {
+        else if (event.target.classList.contains("access-divisions")) {
+            const groupId = event.target.closest(".group").id.replace('group','');
+
+            fetchGroups().then((groupsData) => {
+                let groupFound = false;
+                for (let group of groupsData) {
+                    if (group.id == groupId) {
+                        localStorage.setItem('groupId', groupId);
+                        window.location.href = '../divisions/divisions.html';
+                        groupFound = true;
+                        break;
+                    }
+                }
+                if (!groupFound) {
+                    alert("Group wasn't saved to database yet!");
+                }
+            });
+        }
+
+        else if (event.target.classList.contains("save-group")) {
+            const groupId = event.target.closest(".group").id.replace('group','');
             const groupInput = event.target.closest(".group").querySelector(".group-title");
             const groupName = groupInput.value.trim();
-            
-            if (!groupName) {
-                alert("You must enter a group name before accessing a group.");
-                groupInput.style.border = "1px solid red";
-            } /*else {
-                if () { // Se não houver nenhum membro SALVO...
-                    // ...exibir alerta
-                } else if { // Caso haja pelo menos um membro no grupo...
+            const membersNames = Array.from(event.target.closest(".group").querySelectorAll(".edit-member:not(.d-none) .member-name")).map(member => member.value.trim());
+            console.log(membersNames);
 
+            if (!groupName) {
+                alert("You must at least enter a group name before saving it to the database.");
+                groupInput.style.border = "1px solid red";
+            } else {
+                if (membersNames.length < 2) {
+                    alert("You must have at least two members in the group before saving it to the database.");
+                } else {
+                    fetchGroups().then((groupsData) => {
+                        let groupFound = false;
+                        for (let group of groupsData) {
+                            if (group.id == groupId) {
+                                groupFound = true;
+
+                                const updatedGroup = {
+                                    members: membersNames,
+                                    name: groupName,
+                                    id: groupId
+                                };
+
+                                fetch(`${apiURL}/groups/${groupId}`, {
+                                    method: 'PUT',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify(updatedGroup),
+                                })
+                                .then(response => {
+                                    if (!response.ok) {
+                                        throw new Error(`HTTP error! Status: ${response.status}`);
+                                    }
+                                    console.log("Group updated successfully!");
+                                })
+                                .catch(error => {
+                                    console.error("Error updating group:", error);
+                                });
+
+                                break;
+                            }
+                        }
+                        if (!groupFound) {
+                            const newGroup = {
+                                members: membersNames,
+                                name: groupName
+                            };
+
+                            fetch(`${apiURL}/groups`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify(newGroup),
+                            })
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error(`HTTP error! Status: ${response.status}`);
+                                }
+                                console.log("Group created successfully!");
+                            })
+                            .catch(error => {
+                                console.error("Error creating group:", error);
+                            });
+                        }
+                    });
                 }
-            }*/
+            }
         }
 
         else if (event.target.classList.contains("dropdown-toggle")) {
@@ -205,7 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
             loadMemberOptions(member);
         }
 
-        else if (event.target.classList.contains("delete-form-button")) {
+        else if (event.target.classList.contains("delete-member-button")) {
             const member = event.target.closest(".member");
             if (member) {
                 member.remove();
@@ -214,12 +320,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         else if (event.target.classList.contains("member-option")) {
             const formButton = event.target;
-            selectMember(formButton);
+            const newMemberForm = formButton.closest(".new-member");
+            selectMember(formButton.textContent, newMemberForm);
         }
 
-        else if (event.target.classList.contains("edit-form-button")) {
-            const formButton = event.target;
-            editMember(formButton);
+        else if (event.target.classList.contains("edit-member-button")) {
+            const newMemberForm = event.target.closest(".new-member");
+            editMember(newMemberForm);
         }
     });
 });
