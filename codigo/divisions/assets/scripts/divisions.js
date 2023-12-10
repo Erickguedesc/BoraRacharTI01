@@ -292,9 +292,38 @@ function atualizarTabela(itens) {
             }
         });
     });
-
     // Exibe os totais individuais por membro
     console.log(totalPorMembro); // Aqui você pode exibir ou usar os totais individuais por membro como preferir
+    drawChart(totalPorMembro);
+}
+
+// Função para desenhar o gráfico de pizza
+function drawChart(totalPorMembro) {
+    const data = new google.visualization.DataTable();
+    data.addColumn('string', 'Membro');
+    data.addColumn('number', 'Total');
+
+    // Converter os valores absolutos em porcentagens
+    const totalGeral = Object.values(totalPorMembro).reduce((acc, curr) => acc + curr, 0);
+    const dadosGrafico = Object.entries(totalPorMembro).map(([membro, valor]) => {
+        const percentual = (valor / totalGeral) * 100;
+        return [membro, percentual];
+    });
+
+    data.addRows(dadosGrafico);
+
+    const options = {
+        title: 'Porcentagem de Consumo por Membro',
+        width: 450,
+        height: 400,
+        pieSliceText: 'percentage',
+        pieSliceTextStyle: {
+            color: 'black', // Defina a cor do texto das fatias
+        }
+    };
+
+    const chart = new google.visualization.PieChart(document.getElementById('graficoPizza'));
+    chart.draw(data, options);
 }
 
 function gerarPDF() {
@@ -307,7 +336,7 @@ function gerarPDF() {
     let y = 20; // Posição inicial do texto no PDF
 
     doc.setFontSize(20);
-    doc.text(`Comanda - ${filtroMembro}`, 10, 10); 
+    doc.text(`Comanda - ${filtroMembro}`, 10, 10);
 
     doc.setFontSize(12);
     linhas.forEach((linha, index) => {
@@ -381,7 +410,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const idGrupo = localStorage.getItem('idGroup'); // Recuperando o id do grupo
-    
+
     if (idGrupo) {
         console.log('ID do Grupo:', idGrupo);
         const grupoEncontrado = await getGroupById(idGrupo); // Função para obter o grupo por ID
@@ -411,12 +440,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         menuToggle();
     });
 
-    document.getElementById('baixar').addEventListener('click', function() {
+    document.getElementById('baixar').addEventListener('click', function () {
         gerarPDF(); // Chama a função gerarPDF() quando o botão for clicado
     });
+
+    google.charts.load('current', { 'packages': ['corechart'] });
+    google.charts.setOnLoadCallback(drawChart);
 
     document.querySelector('#filtroMembro').addEventListener('change', () => {
         carregarItensDoServidor(idGrupo); // Recarrega os itens ao alterar o filtro
     });
+
     carregarItensDoServidor(idGrupo);
 });
