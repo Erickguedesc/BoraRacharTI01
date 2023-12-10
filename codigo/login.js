@@ -37,7 +37,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-function toggleVisibilidadeSenha() {
-    var senhaInput = document.getElementById("senhaLogin");
-    senhaInput.type = (senhaInput.type === "password") ? "text" : "password";
-}
+document.getElementById("toggle-visibility").addEventListener("click", () => {
+    const senhaLogin = document.getElementById("senhaLogin");
+    const showEye = document.getElementById("show-eye");
+    const hideEye = document.getElementById("hide-eye");
+    if (senhaLogin.type === "password") {
+        senhaLogin.type = "text";
+        hideEye.classList.add("d-none");
+        showEye.classList.remove("d-none");
+    } else {
+        senhaLogin.type = "password";
+        hideEye.classList.remove("d-none");
+        showEye.classList.add("d-none");
+    }
+});

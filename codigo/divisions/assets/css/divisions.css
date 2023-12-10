@@ -1,21 +1,5 @@
-@media screen and (min-width: 768px) {
-    .navbar-brand, .nav-item { transition: 0.3s; }
-    .navbar-brand:hover, .nav-item:hover {
-        transform: scale(1.2);
-    }
-}
-
 @media screen and (max-width: 767px) {
-    .new-member > .row { justify-content: space-between; }
-    .member-name { margin-bottom: 1.5vw; }
-    .navbar-collapse {
-        position: relative;
-    }
-    #account {
-        position: absolute;
-        top: 25%;
-        right: 2.5%;
-    }
+    .navbar-nav li:first-child { margin-bottom: 0.25vw; }
 }
 
 :root {
@@ -36,7 +20,12 @@ body, html {
 
 .container-fluid, #groups-list { padding: 0; }
 
-.navbar-nav > li > .active:hover { color: #0d6efd; }
+a { color: inherit; text-decoration: inherit; }
+
+.navbar-brand, .nav-item, .nav-item > a > svg { transition: 0.3s; }
+.nav-item:hover { color: #0d6efd; }
+.navbar-brand:hover, .nav-item:hover { transform: scale(1.2); }
+.nav-item > a > svg:hover { fill: #0d6efd; }
 
 
 

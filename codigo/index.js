@@ -110,15 +110,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-function toggleVisibilidadeSenha() {
-    var senhaInput = document.getElementById("senhaCadastro");
-    var confirmarSenhaInput = document.getElementById("confirmarSenhaCadastro");
-
-    if (senhaInput.type === "password") {
-        senhaInput.type = "text";
-        confirmarSenhaInput.type = "text";
-    } else {
-        senhaInput.type = "password";
-        confirmarSenhaInput.type = "password";
+document.addEventListener("click", (event) => {
+    if (event.target.classList.contains("toggle-visibility")) {
+        const senha = event.target.closest(".input-group").querySelector(".form-control");
+        const showEye = event.target.querySelector(".show-eye");
+        const hideEye = event.target.querySelector(".hide-eye");
+        if (senha.type === "password") {
+            senha.type = "text";
+            hideEye.classList.add("d-none");
+            showEye.classList.remove("d-none");
+        } else {
+            senha.type = "password";
+            hideEye.classList.remove("d-none");
+            showEye.classList.add("d-none");
+        }
     }
-}
+});

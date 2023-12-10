@@ -27,6 +27,8 @@ body {
     margin: 0 auto;
 }
 
+.toggle-visibility { cursor: pointer; }
+
 footer {
     display: table-row;
     height: 1px;
@@ -44,7 +46,3 @@ footer > div {
 }
 
 footer p { margin: 0; };
-
-nav svg{ fill:rgb(13, 109, 252)
-
-}
