@@ -158,8 +158,8 @@ function menuToggle() {
 document.addEventListener("DOMContentLoaded", () => {
     const groupsList = document.getElementById("groups-list");
 
-    let uniqueGroupIdCounter = 0;
-    let uniqueMemberIdCounter = 0;
+    let uniqueGroupIdCounter = 1;
+    let uniqueMemberIdCounter = 1;
 
     const loggedInUser = localStorage.getItem('loggedInUser');
     if (loggedInUser) {
@@ -217,23 +217,93 @@ document.addEventListener("DOMContentLoaded", () => {
             const groupId = event.target.closest(".group").id.replace('group','');
 
             fetchGroups().then((groupsData) => {
+                let groupFound = false;
                 for (let group of groupsData) {
-                    console.log(groupId + ", " + group.id);
                     if (group.id == groupId) {
                         localStorage.setItem('groupId', groupId);
                         window.location.href = '../divisions/divisions.html';
+                        groupFound = true;
                         break;
                     }
                 }
+                if (!groupFound) {
+                    alert("Group wasn't saved to database yet!");
+                }
             });
-
-            alert("Group wasn't saved to database yet!");
         }
 
         else if (event.target.classList.contains("save-group")) {
-            const group = event.target.closest(".group");
-            // Checar se já tem um grupo no db com aquela id - se sim, fazer uma PATCH com aquela id
-            // Senão, fazer um POST com aquela id
+            const groupId = event.target.closest(".group").id.replace('group','');
+            const groupInput = event.target.closest(".group").querySelector(".group-title");
+            const groupName = groupInput.value.trim();
+            const membersNames = Array.from(event.target.closest(".group").querySelectorAll(".edit-member:not(.d-none) .member-name")).map(member => member.value.trim());
+            console.log(membersNames);
+
+            if (!groupName) {
+                alert("You must at least enter a group name before saving it to the database.");
+                groupInput.style.border = "1px solid red";
+            } else {
+                if (membersNames.length < 2) {
+                    alert("You must have at least two members in the group before saving it to the database.");
+                } else {
+                    fetchGroups().then((groupsData) => {
+                        let groupFound = false;
+                        for (let group of groupsData) {
+                            if (group.id == groupId) {
+                                groupFound = true;
+
+                                const updatedGroup = {
+                                    members: membersNames,
+                                    name: groupName,
+                                    id: groupId
+                                };
+
+                                fetch(`${apiURL}/groups/${groupId}`, {
+                                    method: 'PUT',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify(updatedGroup),
+                                })
+                                .then(response => {
+                                    if (!response.ok) {
+                                        throw new Error(`HTTP error! Status: ${response.status}`);
+                                    }
+                                    console.log("Group updated successfully!");
+                                })
+                                .catch(error => {
+                                    console.error("Error updating group:", error);
+                                });
+
+                                break;
+                            }
+                        }
+                        if (!groupFound) {
+                            const newGroup = {
+                                members: membersNames,
+                                name: groupName
+                            };
+
+                            fetch(`${apiURL}/groups`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify(newGroup),
+                            })
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error(`HTTP error! Status: ${response.status}`);
+                                }
+                                console.log("Group created successfully!");
+                            })
+                            .catch(error => {
+                                console.error("Error creating group:", error);
+                            });
+                        }
+                    });
+                }
+            }
         }
 
         else if (event.target.classList.contains("dropdown-toggle")) {
@@ -249,9 +319,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         else if (event.target.classList.contains("member-option")) {
-            const formButton = event.target.textContent;
+            const formButton = event.target;
             const newMemberForm = formButton.closest(".new-member");
-            selectMember(formButton, newMemberForm);
+            selectMember(formButton.textContent, newMemberForm);
         }
 
         else if (event.target.classList.contains("edit-member-button")) {
