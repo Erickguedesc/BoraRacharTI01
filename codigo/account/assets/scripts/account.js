@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const userId = parseInt(loggedInUser, 10);
         fetchUser(userId).then((data) => {
             user = data;
-            document.title = `Bora Rachar - Conta de ${user.name}`;
+            document.title = `Conta de ${user.name} - Bora Rachar`;
             document.getElementById("account-avatar").setAttribute("src", `${user.avatar}`);
             document.getElementById("account-name").textContent = user.name;
             updateAlbumDetails(user);

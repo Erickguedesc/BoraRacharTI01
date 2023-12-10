@@ -401,7 +401,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const userId = parseInt(loggedInUser, 10);
         fetchUser(userId).then((data) => {
             user = data;
-            document.title = `Bora Rachar - Divisões de ${user.name}`;
+            document.title = `Divisões de ${user.name} - Bora Rachar`;
             document.getElementById("account-avatar").setAttribute("src", `${user.avatar}`);
             document.getElementById("account-name").textContent = user.name;
         });
