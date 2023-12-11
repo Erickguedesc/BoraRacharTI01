@@ -101,91 +101,74 @@ function adicionarItem(idGrupo) {
         .then(data => {
             // Limpar o formulário após o envio bem-sucedido
             limparFormulario();
-            // Carregar novamente os itens do servidor após adicionar um novo
-            carregarItensDoServidor();
+            // Carregar novamente os itens do servidor após adicionar um novo, passando o idGrupo
+            carregarItensDoServidor(idGrupo);
 
-            // Chama a função para excluir o item usando o ID retornado pelo servidor
-            if (confirm("Deseja excluir este item recém-adicionado?")) {
-                excluirUltimoItem();
-            }
         })
         .catch(error => console.error('Erro:', error));
 }
 
-
 // Função para editar um item no servidor JSON
-function editarItem(index) {
-    fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products')
-        .then(response => response.json())
-        .then(items => {
-            const item = items[index];
-            if (item) {
-                const opcao = prompt("Qual informação você deseja editar? (nome, preço, membros)");
-                if (opcao === "nome") {
-                    const novoNome = prompt("Novo nome do produto:", item.name);
-                    if (novoNome !== null) {
-                        item.name = novoNome;
-                        return fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${item.id}`, {
-                            method: 'PUT',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify(item),
-                        });
-                    }
-                } else if (opcao === "preço") {
-                    const novoValor = prompt("Novo valor do produto:", item.price);
-                    if (novoValor !== null) {
-                        item.price = parseFloat(novoValor);
-                        return fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${item.id}`, {
-                            method: 'PUT',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify(item),
-                        });
-                    }
-                } else if (opcao === "membros") {
-                    const novoDividirCom = prompt("Nova lista de pessoas para dividir:", item.members.join(", "));
-                    if (novoDividirCom !== null) {
-                        item.members = novoDividirCom.split(",").map(s => s.trim());
-                        return fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${item.id}`, {
-                            method: 'PUT',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify(item),
-                        });
-                    }
-                }
+async function editarItem(itemId) {
+    try {
+        const response = await fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${itemId}`);
+        if (response.ok) {
+            const produto = await response.json();
+            let opcao = prompt(`O que você deseja editar em '${produto.name}' ? (informe o número da opção)\n1. Nome\n2. Preço\n3. Membros`);
+            opcao = parseInt(opcao);
+            
+            switch (opcao) {
+                case 1:
+                    const novoNome = prompt("Novo nome:", produto.name) || produto.name;
+                    editarItemNoServidor(itemId, novoNome, produto.price, produto.members);
+                    break;
+                case 2:
+                    const novoPreco = parseFloat(prompt("Novo preço:", produto.price)) || produto.price;
+                    editarItemNoServidor(itemId, produto.name, novoPreco, produto.members);
+                    break;
+                case 3:
+                    let novosMembros = prompt("Novos membros (separados por vírgula):", produto.members.join(', '));
+                    novosMembros = novosMembros.split(',').map(member => member.trim());
+                    editarItemNoServidor(itemId, produto.name, produto.price, novosMembros);
+                    break;
+                default:
+                    console.log("Opção inválida");
             }
-        })
-        .then(() => {
-            return fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products');
-        })
-        .then(response => response.json())
-        .then(data => {
-            atualizarTabela(data);
-        })
-        .catch(error => {
-            console.error('Erro ao editar o item:', error);
-            // Lógica para lidar com o erro, como exibir uma mensagem para o usuário
-        });
+        } else {
+            console.error('Erro ao buscar o produto para edição');
+        }
+    } catch (error) {
+        console.error("Ocorreu um erro ao buscar o produto:", error);
+    }
 }
-
-// Função para excluir o último item adicionado no servidor JSON
-function excluirUltimoItem() {
-    fetch('https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products')
-        .then(response => response.json())
-        .then(items => {
-            const ultimoItem = items[items.length - 1]; // Obtém o último item adicionado
-            if (ultimoItem) {
-                excluirItem(ultimoItem.id); // Chama a função excluirItem com o ID do último item
-            }
-        })
-        .catch(error => {
-            console.error('Erro ao encontrar o último item:', error);
+// Função para editar um item no servidor com os novos valores
+async function editarItemNoServidor(itemId, novoNome, novoPreco, novosMembros) {
+    try {
+        const response = await fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products/${itemId}`, {
+            method: 'PATCH', // Use PATCH para atualizar apenas os campos necessários
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                name: novoNome,
+                price: novoPreco,
+                members: novosMembros
+            })
         });
+
+        if (response.ok) {
+            const data = await response.json();
+            console.log(data.message); // Mensagem de sucesso da edição
+            // Após a edição, recarregue os itens do servidor e atualize a tabela se necessário
+            carregarItensDoServidor(idGrupo);
+            atualizarTabela(idGrupo);
+        } else {
+            const errorData = await response.json();
+            console.error(errorData.error); // Mensagem de erro, se houver
+        }
+    } catch (error) {
+        console.error("Ocorreu um erro ao editar o item:", error);
+    }
 }
 
 // Função para excluir um item no servidor JSON usando fetch API
@@ -199,8 +182,8 @@ async function excluirItem(itemId) {
             if (response.ok) {
                 const data = await response.json();
                 console.log(data.message); // Mensagem de sucesso da exclusão
-                carregarItensDoServidor();
-                atualizarTabela();
+                carregarItensDoServidor(idGrupo);
+                atualizarTabela(idGrupo);
             } else {
                 const errorData = await response.json();
                 console.error(errorData.error); // Mensagem de erro, se houver
@@ -234,32 +217,33 @@ function atualizarTabela(itens) {
             <td>${item.name}</td>
             <td>R$ ${item.price.toFixed(2)}</td>
             <td>${item.members}</td>
-            <td><button type="button" class="btn btn-warning editar-btn">Editar</button></td>
+            <td><button type="button" class="btn btn-warning editar-btn" data-id="${item.id}">Editar</button></td>
             <td><button type="button" class="btn btn-danger excluir-btn" data-id="${item.id}">Excluir</button></td>
         `;
-            // Adiciona o preço do item ao total
-            total += item.price; // Adiciona o preço do item ao total
 
-            // Verifica se o item está associado a mais de um membro
-            if (item.members.length > 1) {
-                const valorDividido = item.price / item.members.length; // Calcula o valor dividido
+                // Adiciona o preço do item ao total
+                total += item.price; // Adiciona o preço do item ao total
 
-                // Atribui o valor dividido a cada membro do item
-                item.members.forEach(member => {
+                // Verifica se o item está associado a mais de um membro
+                if (item.members.length > 1) {
+                    const valorDividido = item.price / item.members.length; // Calcula o valor dividido
+
+                    // Atribui o valor dividido a cada membro do item
+                    item.members.forEach(member => {
+                        if (!totalPorMembro[member]) {
+                            totalPorMembro[member] = 0;
+                        }
+                        totalPorMembro[member] += valorDividido;
+                    });
+                } else {
+                    // Se o item está associado a apenas um membro, atribui o valor normalmente
+                    const member = item.members[0];
                     if (!totalPorMembro[member]) {
                         totalPorMembro[member] = 0;
                     }
-                    totalPorMembro[member] += valorDividido;
-                });
-            } else {
-                // Se o item está associado a apenas um membro, atribui o valor normalmente
-                const member = item.members[0];
-                if (!totalPorMembro[member]) {
-                    totalPorMembro[member] = 0;
+                    totalPorMembro[member] += item.price;
                 }
-                totalPorMembro[member] += item.price;
             }
-        }
     });
 
     // Mostra o total na barra de total
@@ -275,13 +259,15 @@ function atualizarTabela(itens) {
         totalElement.textContent = `R$ ${total.toFixed(2)}`;
     }
 
-    // Adicionando os event listeners para os botões de edição e exclusão
     const editarButtons = document.querySelectorAll('.editar-btn');
-    editarButtons.forEach((button, index) => {
-        button.addEventListener('click', () => {
-            editarItem(index); // Chama a função editarItem com o índice
-        });
+editarButtons.forEach(button => {
+    button.addEventListener('click', (event) => {
+        const productId = event.target.dataset.id; // Obtém o ID do produto a partir do atributo data-id
+        console.log(productId);
+        editarItem(productId);
     });
+});
+
 
     const excluirButtons = document.querySelectorAll('.excluir-btn');
     excluirButtons.forEach(button => {
@@ -365,10 +351,11 @@ function gerarPDF() {
 
 // Função para carregar itens do servidor e atualizar a tabela
 function carregarItensDoServidor(idGrupo) {
-    fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products?idGrupo=${idGrupo}`)
+    fetch(`https://jsonserver-bora-rachar.juliamedeiros7.repl.co/products?idGroup=${idGrupo}`)
         .then(response => response.json())
         .then(data => {
-            atualizarTabela(data); // Atualizar a tabela com os dados recebidos do servidor
+            const produtosFiltrados = data.filter(item => item.idGroup === idGrupo); // Filtra os produtos pelo idGrupo
+            atualizarTabela(produtosFiltrados); // Atualiza a tabela com os dados filtrados pelo idGrupo
         })
         .catch(error => console.error('Erro:', error));
 }
@@ -393,7 +380,7 @@ function menuToggle() {
     toggleMenu.classList.toggle("active");
 }
 //MENU CONTA
-
+let idGrupo;
 // Event listener para carregar os itens ao carregar a página
 document.addEventListener("DOMContentLoaded", async () => {
     const loggedInUser = localStorage.getItem('loggedInUser');
@@ -409,7 +396,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.error('No user data found.');
     }
 
-    const idGrupo = localStorage.getItem('groupId'); // Recuperando o id do grupo
+    idGrupo = localStorage.getItem('groupId'); // Recuperando o id do grupo
 
     if (idGrupo) {
         console.log('ID do Grupo:', idGrupo);
