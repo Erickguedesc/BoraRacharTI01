@@ -371,6 +371,7 @@ O projeto conta com os seguintes módulos e tecnologias:
     - Products: local onde são armazenadas as informações dos produtos adicionados nas comandas, contendo o nome do produto, preço e os        membros consumidores.
     - Groups: local onde são armazenadas as informações dos grupos criados para divisão de contas, contendo o nome dos membros                 participantes do grupo.
 - Google Maps API: plataforma que permite incorporar a visualização panorâmica do Street View diretamente no projeto Bora Rachar, permitindo os usuários explorarem os locais virtualmente.
+- Google Charts API: é uma ferramenta da Google que ajuda a criar gráficos e visualizações de dados para sites e aplicativos.
 - Hospedagem: local na Internet onde as páginas são mantidas e acessadas pelo navegador. Para o projeto, o local de hospedagem escolhido foi o Vercel App.
 
 > Link para site hospedado no Vercel App: [https://borarachar.vercel.app/](https://borarachar.vercel.app/) 
