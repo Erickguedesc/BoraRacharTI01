@@ -379,44 +379,296 @@ O projeto conta com os seguintes módulos e tecnologias:
 
 # Avaliação da Aplicação
 
-......  COLOQUE AQUI O SEU TEXTO ......
+Ao longo da execução do nosso projeto, empregamos uma série de testes rigorosos para otimizar a experiência do usuário. Nossa equipe, estava constantemente envolvida na verificação dos códigos durante o processo de desenvolvimento das páginas. Essa verificação ocorria tanto em um ambiente formal de sala de aula quanto no conforto de nossas casas. 
 
-> Apresente os cenários de testes utilizados na realização dos testes da
-> sua aplicação. Escolha cenários de testes que demonstrem os requisitos
-> sendo satisfeitos.
+  
 
+  Nosso objetivo era identificar quaisquer erros o mais rápido possível e corrigi-los imediatamente. Isso foi crucial para evitar a acumulação de dívida técnica, que poderia prejudicar a eficiência e a eficácia do nosso trabalho a longo prazo. Para alcançar esse objetivo, utilizamos uma variedade de métodos de teste, cada um projetado para avaliar diferentes aspectos do nosso trabalho. 
+
+  
+
+  Esses testes nos permitiram garantir que os requisitos funcionais e não funcionais estivessem alinhados com as expectativas. Isso foi de extrema importância, pois queríamos ter certeza de que estávamos não apenas atendendo às necessidades imediatas do projeto, mas também permanecendo fiéis ao propósito e à ideia inicial do mesmo. 
+
+  
 ## Plano de Testes
 
-......  COLOQUE AQUI O SEU TEXTO ......
+Os cenários de teste foram cuidadosamente selecionados para cobrir todas as áreas críticas da aplicação, garantindo que os usuários desfrutem de uma experiência segura e fluida 
 
-> Enumere quais cenários de testes foram selecionados para teste. Neste
-> tópico o grupo deve detalhar quais funcionalidades avaliadas, o grupo
-> de usuários que foi escolhido para participar do teste e as
-> ferramentas utilizadas.
-> 
-> **Links Úteis**:
-> - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
-> - [Práticas e Técnicas de Testes Ágeis](http://assiste.serpro.gov.br/serproagil/Apresenta/slides.pdf)
-> -  [Teste de Software: Conceitos e tipos de testes](https://blog.onedaytesting.com.br/teste-de-software/)
+  O site feito pelo grupo conta com intuito de ser efetivo na divisão de despesas de um determinado grupo, para isso, tentamos montar um caminho de usuário a qual ele tenha acesso as principais informações a respeito dos gastos do grupo. Sendo assim, constituímos a organização com as seguintes páginas: uma página de cadastro, responsável por salvar a conta de um novo usuário , página de login, para o acesso da conta salva, página de conta de usuário, para maiores detalhes da conta (esse campo em questão está sujeito a melhorias e personalização do usuário, no entanto, tais opções ainda não foram implementadas, página de feedback, voltada para adição comentários pertinentes, a página de grupos, para criação do grupo ao qual as despesas serão distribuídas e a página de divisão, que deve distribuir os valores, transparecer os gráficos e mostrar de forma precisa as porcentagens de cada integrante do grupo com relação as despesas. 
+  Página de cadastro e login 
 
-## Ferramentas de Testes (Opcional)
+Cenários de Testes: Autenticação e Cadastro de Usuários 
 
-......  COLOQUE AQUI O SEU TEXTO ......
+Cenário 1: Login com Credenciais Válidas, deve conter números , pelo menos 1 letra minúscula e outra maiúscula e um caractere especial 
 
-> Comente sobre as ferramentas de testes utilizadas.
-> 
-> **Links Úteis**:
-> - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
-> - [UX Tools](https://uxdesign.cc/ux-user-research-and-user-testing-tools-2d339d379dc7)
+1.Descrição: Um usuário tenta fazer login no site utilizando credenciais válidas (e-mail e senha corretos). 
 
-## Registros de Testes
+2.Esperado: O sistema autêntica o usuário com sucesso, direcionando-o para a página principal. 
 
-......  COLOQUE AQUI O SEU TEXTO ......
+Cenário 2: Login com Credenciais Inválidas 
 
-> Discorra sobre os resultados do teste. Ressaltando pontos fortes e
-> fracos identificados na solução. Comente como o grupo pretende atacar
-> esses pontos nas próximas iterações. Apresente as falhas detectadas e
-> as melhorias geradas a partir dos resultados obtidos nos testes.
+1.Descrição: Um usuário tenta fazer login com credenciais inválidas. 
+
+2.Esperado: O sistema rejeita as credenciais incorretas, se caso o e mail for inválido, mensagem “coloque um e mail válido”. Menos de 11 números em telefone/celular, deve gerar erro. 
+
+Cenário 3: Cadastro de Novo Usuário 
+
+1.Descrição: Um novo usuário preenche o formulário de cadastro corretamente. 
+
+2.Esperado: O sistema registra o novo usuário com sucesso e redireciona para a página de login. 
+
+Cenário 4: Tentativa de Cadastro com E-mail Já Existente 
+
+1.Descrição: Um usuário tenta se cadastrar com um e-mail que já está em uso. 
+
+2.Esperado: O sistema impede o cadastro e exibe uma mensagem indicando que o e-mail já está registrado. 
+
+Cenários de Testes: Usabilidade e Experiência do Usuário 
+
+Cenário 5: Navegação entre Páginas 
+
+1.	Descrição: Um usuário navega entre as páginas de login e cadastro. 
+
+2.	Esperado: A navegação, tentamos deixar o mais intuitiva possível e os usuários são direcionados para as páginas correspondentes sem problemas, mas há muito espaço para melhorias dentro dessa questão, pretendemos aprimorar o design para melhor experiencia do usuário  
+
+Cenário 6: Exibição/Ocultação de Senha 
+
+1.	Descrição: Um usuário interage com a opção de exibir/ocultar senha durante o login. 
+
+2.	Esperado: A senha é exibida quando o ícone de olho aberto é clicado e oculta quando o ícone de olho fechado é selecionado. 
+
+Cenários de Testes: Responsividade e Compatibilidade de Navegadores 
+
+Cenário 7: Visualização em Dispositivos Móveis 
+
+1.	Descrição: Um usuário acessa o site por meio de um dispositivo móvel. 
+
+2.	Esperado: A interface se ajusta adequadamente ao tamanho da tela, garantindo uma experiência responsiva. 
+
+Cenário 8: Compatibilidade com Navegadores 
+
+1.	Descrição: Um usuário acessa o site utilizando diferentes navegadores (Chrome, Firefox, Safari, Edge). 
+
+2.	Esperado: O site é exibido corretamente em todos os navegadores testados, mantendo consistência visual e funcional. 
+
+Cenários de Testes: Segurança 
+
+Cenário 9: Prevenção de Injeção SQL 
+
+1.	Descrição: Um usuário tenta realizar uma injeção SQL no formulário de login. 
+
+2.	Esperado: O sistema impede a injeção SQL e exibe uma mensagem de erro genérica para evitar informações sensíveis. 
+
+Cenário 10: Segurança de Senhas 
+
+1.	Descrição: Um usuário tenta fazer login utilizando uma senha incorreta várias vezes. 
+
+2.	Esperado: O sistema bloqueia temporariamente o acesso após um número específico de tentativas mal-sucedidas, protegendo contra tentativas de força bruta. 
+
+1. Testes de Adição de Comentários: 
+
+Cenário: Adicionar um novo comentário utilizando o campo de entrada. 
+
+Objetivo: Verificar se o sistema aceita e exibe corretamente novos comentários para feedbacks e melhorias futuras a respeito da experiência do usuário. 
+
+Critérios de Sucesso: O comentário deve ser exibido na seção de comentários, para análise de melhorias por parte do grupo e contribuição do usuário. 
+
+2. Testes de Exclusão de Comentários: 
+
+Cenário: Tentar excluir um comentário utilizando o botão de exclusão. 
+
+Objetivo: Confirmar que o sistema remove adequadamente o comentário selecionado. 
+
+Critérios de Sucesso: Esperamos que o comentário deve ser removido da lista de comentários de maneira simples. 
+
+3. Testes de Responsividade: 
+
+Cenário: Abrir a aplicação em dispositivos de diferentes tamanhos de tela. 
+
+Objetivo: Garantir que a interface da aplicação seja responsiva e se adapte corretamente a diferentes dispositivos. 
+
+Critérios de Sucesso: Esperamos que a aplicação deve ser visualmente consistente e funcional em dispositivos desktop, tablets e smartphones. 
+
+4. Testes de Atualização Automática: 
+
+Cenário: Adicionar um comentário e verificar a atualização automática. 
+
+Objetivo: Confirmar se a lista de comentários é atualizada em tempo real após a adição de um novo comentário. 
+
+Critérios de Sucesso: O novo comentário deve aparecer instantaneamente na interface, sem a necessidade de atualizar a página. 
+
+5. Testes de Logout: 
+
+Cenário: Clicar no link "Logout". 
+
+Objetivo: Garantir que o processo de logout seja efetuado corretamente. 
+
+Critérios de Sucesso: O usuário deve ser redirecionado para a página de login após efetuar o logout. 
+
+6. Testes de Validação do Formulário de Comentário: 
+
+Cenário: Tentar adicionar um comentário vazio. 
+
+Objetivo: Verificar se o sistema valida corretamente os campos de entrada. 
+
+Critérios de Sucesso: O sistema deve exibir uma mensagem de erro e impedir a submissão do comentário vazio. 
+
+7. Testes de Acesso à Página "My Account": 
+
+Cenário: Clicar no link "My Account". 
+
+Objetivo: Confirmar que o usuário é redirecionado corretamente para a página de conta. 
+
+Critérios de Sucesso: Ao clicar no link, o usuário deve ser levado à página de conta sem problemas. 
+
+1. Testes de Navegação: 
+
+Cenário: Navegar entre as páginas "Grupos". 
+
+Objetivo: Verificar a integridade da navegação entre as páginas principais. 
+
+Critérios de Sucesso: Ao clicar nos links "Grupos", o usuário deve ser redirecionado. 
+
+2. Testes do Menu de Conta: 
+
+Cenário: Clicar no link "Logout". 
+
+Objetivo: Garantir que o processo de logout seja efetuado corretamente. 
+
+Critérios de Sucesso: O usuário deve ser redirecionado para a página de login após efetuar o logout. 
+
+3. Testes de Adição de Produto: 
+
+Cenário: O usuário pode adicionar um novo produto utilizando o modal de adição. 
+
+Objetivo: Verificar se o sistema aceita e exibe corretamente novos produtos. 
+
+Critérios de Sucesso: O produto deve ser adicionado à lista de gastos, refletindo a contribuição do usuário. 
+
+4. Testes de Exclusão de Produto: 
+
+Cenário: Tentar excluir um produto utilizando o modal de adição. 
+
+Objetivo: Confirmar que o sistema remove adequadamente o produto selecionado. 
+
+Critérios de Sucesso: O produto deve ser removido da lista de gastos sem causar erros ou falhas no sistema. 
+
+5. Testes de Geração de PDF: 
+
+Cenário: Tentar gerar um PDF da comanda. 
+
+Objetivo: Verificar se o sistema gera corretamente um PDF da comanda de gastos. 
+
+Critérios de Sucesso: O PDF deve ser gerado com sucesso, contendo as informações da comanda. 
+
+6. Testes de Gráfico de Consumo: 
+
+Cenário: Visualizar o gráfico de consumo. 
+
+Objetivo: Verificar se o sistema exibe corretamente o gráfico de consumo no modal. 
+
+Critérios de Sucesso: O gráfico deve ser apresentado de forma clara e representar os dados de consumo corretamente. 
+
+7. Testes de Responsividade: 
+
+Cenário: Abrir a aplicação em dispositivos de diferentes tamanhos de tela. 
+
+Objetivo: Garantir que a interface da aplicação seja responsiva e se adapte corretamente a diferentes dispositivos. 
+
+Critérios de Sucesso: A aplicação deve ser visualmente consistente e totalmente funcional em dispositivos desktop, tablets e smartphones. 
+
+8. Testes de Validação do Formulário de Adição de Produto: 
+
+Cenário: Tentar adicionar um produto com campos vazios. 
+
+Objetivo: Verificar se o sistema valida corretamente os campos de adição de produto. 
+
+Critérios de Sucesso: O sistema deve exibir mensagens de erro e impedir a submissão do formulário com campos vazios. 
+
+1. Testes de Navegação: 
+
+Cenário: Navegar para a página "Mapa". 
+
+Objetivo: Exibição do gráfico de gastos e demais detalhes de compras a respeito dos integrantes do grupo. 
+
+2. Testes do Menu de Conta: 
+
+Cenário: Clicar no link "My Account". 
+
+Objetivo: Garantir que o usuário seja direcionado corretamente para a página de conta. 
+
+Critérios de Sucesso: O usuário deve ser redirecionado para a página de conta para verificação de maiores detalhes sobre a conta. 
+
+3. Testes de Criação de Grupo: 
+
+Cenário: Criar um novo grupo utilizando o botão "Create group"(botão azul”+”). 
+
+Objetivo: Verificar se o sistema aceita e exibe corretamente novos grupos. 
+
+Critérios de Sucesso: O grupo recém-criado deve ser exibido na lista de grupos, refletindo a ação do usuário. 
+
+4. Testes de Visualização de Grupos: 
+
+Cenário: Visualizar detalhes de um grupo existente. 
+
+Objetivo: Confirmar que o sistema exibe corretamente informações sobre o grupo. 
+
+Critérios de Sucesso: Ao clicar em um grupo da lista, o sistema deve exibir detalhes como membros, descrição, ou qualquer outra informação relevante. 
+
+5. Testes de Atualização de Grupo: 
+
+Cenário: Atualizar informações de um grupo existente. 
+
+Objetivo: Verificar se o sistema permite a edição e atualização de detalhes do grupo. 
+
+Critérios de Sucesso: Após editar e salvar informações de um grupo, as mudanças devem ser refletidas na visualização. 
+
+6. Testes de Exclusão de Grupo: 
+
+Cenário: Excluir um grupo existente. 
+
+Objetivo: Confirmar que o sistema remove adequadamente o grupo selecionado. 
+
+Critérios de Sucesso: O grupo deve ser removido da lista de grupos sem causar erros ou falhas no sistema. 
+
+7. Testes de Responsividade: 
+
+Cenário: Abrir a aplicação em dispositivos de diferentes tamanhos de tela. 
+
+Objetivo: Garantir que a interface da aplicação seja responsiva e se adapte corretamente a diferentes dispositivos. 
+
+Critérios de Sucesso: A aplicação deve ser visualmente consistente e totalmente funcional em dispositivos desktop, tablets e smartphones. 
+
+8. Testes de Validação do Formulário de Criação de Grupo: 
+
+Cenário: Tentar criar um grupo com campos vazios. 
+
+Objetivo: Verificar se o sistema valida corretamente os campos de criação de grupo. 
+
+Critérios de Sucesso: O sistema deve exibir mensagens de erro e impedir a submissão do formulário com campos vazios. 
+
+ 
+
+
+Pontos fortes e pontos sujeitos a melhoria
+Pontos Fortes:
+Cenário 5: Navegação entre Páginas:
+
+Reconhecimento da necessidade de melhorar o design para aprimorar a experiência do usuário.
+Cenário 6: Exibição/Ocultação de Senha:
+
+Funcionalidade para exibição/ocultação de senha durante o login.
+Testes de Adição e Exclusão de Comentários:
+Inclusão de cenários para interação do usuário com comentários.
+Pontos a Melhorar:
+
+Testes de Responsividade:
+
+A responsividade deve ser mais amplamente abordada, considerando todas as partes do site.
+Cenário 5: Navegação entre Páginas:
+
+
+
 
 
 # Referências  
