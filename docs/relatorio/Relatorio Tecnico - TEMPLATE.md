@@ -338,41 +338,41 @@ Quanto à gerência de issues, o projeto adota a seguinte convenção para etiqu
 > bugfix: uma funcionalidade encontra-se com problemas  
 > enhancement: uma funcionalidade precisa ser melhorada  
 > feature: uma nova funcionalidade precisa ser introduzida  
-  
-# **############## SPRINT 1 ACABA AQUI #############**
 
 
 # Projeto da Solução
 
-......  COLOQUE AQUI O SEU TEXTO ......
+Nesta seção vamos apresentar as ferramentas e tecnologias usadas pela equipe de desenvolvimento do projeto Bora Rachar e os detalhes da arquitetura do projeto. 
 
 ## Tecnologias Utilizadas
 
-......  COLOQUE AQUI O SEU TEXTO ......
+Inicialmente, em nosso projeto utilizamos diversas ferramentas para o processo de criação dos protótipos interativos, para o gerenciamento do projeto de maneira remota e para a hospedagem do site. As ferramentas foram: Figma, para a criação do protótipo interativo; os sites Miro e Trello que foram usados para o gerenciamento do projeto; e o Vercel App para hospedagem do site. 
 
-> Descreva aqui qual(is) tecnologias você vai usar para resolver o seu
-> problema, ou seja, implementar a sua solução. Liste todas as
-> tecnologias envolvidas, linguagens a serem utilizadas, serviços web,
-> frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
-> Apresente também uma figura explicando como as tecnologias estão
-> relacionadas ou como uma interação do usuário com o sistema vai ser
-> conduzida, por onde ela passa até retornar uma resposta ao usuário.
-> 
-> Inclua os diagramas de User Flow, esboços criados pelo grupo
-> (stoyboards), além dos protótipos de telas (wireframes). Descreva cada
-> item textualmente comentando e complementando o que está apresentado
-> nas imagens.
+Posteriormente, já na construção do código utilizamos principalmente duas IDEs de desenvolvimento: o Visual Studio Code, que é uma plataforma gratuita desenvolvida pela Microsoft que suporta várias linguagens de programação e possui diversas outras funcionalidades que nos auxiliaram no processo de desenvolvimento do código. A outra plataforma utilizada pela equipe foi o Replit, que é uma IDE online, que, assim como o Visual Studio Code, permite a criação de códigos em diferentes linguagens. No entanto, sua maior utilidade nesse momento de desenvolvimento foi a criação do JSON server usado como local de armazenamento das informações do projeto. 
+
+Dentro das IDEs de desenvolvimento escolhidas pela equipe, diferentes linguagens de programação, marcação e estilização precisaram ser usadas para que o projeto ficasse 100% funcional e responsivo. As principais linguagens usadas foram o HTML, que é uma linguagem de marcação; o JavaScript, que é uma das linguagens de programação mais conhecidas; e o CSS, linguagem utilizada na estilização do projeto. 
+
+> User Flow do projeto
+![imagem userflow](![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/8d1f0b97-f3b9-4448-84c8-4c26f19fbf85)
+)
 
 ## Arquitetura da solução
 
-......  COLOQUE AQUI O SEU TEXTO E O DIAGRAMA DE ARQUITETURA .......
+> **Diagrama de Arquitetura**:
+> 
+> ![diagrama de arquitetura](![Diagrama de Arquitetura corte](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/a7718317-ee90-4b7f-9ecd-e2655a8a61fe)
+)
+O projeto conta com os seguintes módulos e tecnologias:
+- Navegador: Interface básica do sistema
+  - Páginas Web: Conjunto de arquivos HTML, CSS, JavaScript e imagens que implementam as funcionalidades do sistema.
+  - Local Storage: armazenamento mantido no Navegador, onde são implementados bancos de dados baseados em JSON. Sendo eles:
+    - Users: local onde são armazenadas as informações de cadastro do usuário, como nome de usuário, e-mail, senha, telefone e foto de         perfil.
+    - Products: local onde são armazenadas as informações dos produtos adicionados nas comandas, contendo o nome do produto, preço e os        membros consumidores.
+    - Groups: local onde são armazenadas as informações dos grupos criados para divisão de contas, contendo o nome dos membros                 participantes do grupo.
+- Google Maps API: plataforma que permite incorporar a visualização panorâmica do Street View diretamente no projeto Bora Rachar, permitindo os usuários explorarem os locais virtualmente.
+- Hospedagem: local na Internet onde as páginas são mantidas e acessadas pelo navegador. Para o projeto, o local de hospedagem escolhido foi o Vercel App.
 
-> Inclua um diagrama da solução e descreva os módulos e as tecnologias
-> que fazem parte da solução. Discorra sobre o diagrama.
-> 
-> **Exemplo do diagrama de Arquitetura**:
-> 
-> ![Exemplo de Arquitetura](images/arquitetura-exemplo.png)
+> Link para site hospedado no Vercel App: [https://borarachar.vercel.app/](https://borarachar.vercel.app/) 
 
 
 # Avaliação da Aplicação
