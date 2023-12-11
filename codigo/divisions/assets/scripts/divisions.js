@@ -406,6 +406,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.log('Grupo encontrado:', grupoEncontrado);
             const membrosDoGrupo = grupoEncontrado.members;
             console.log('Membros do grupo:', membrosDoGrupo);
+            const nome = grupoEncontrado.name;
+            console.log('Nome do Grupo:', nome);
+            const nomeDoGrupo = document.getElementById('nomeDoGrupo');
+            nomeDoGrupo.textContent = `${nome}`;
             // Agora você pode usar membrosDoGrupo como necessário
             criarOpcoesSelectComMembrosDoGrupo(membrosDoGrupo); // Exemplo de função que utiliza membros do grupo
             loadMembersDoGrupo(membrosDoGrupo); // Exemplo de função que utiliza membros do grupo

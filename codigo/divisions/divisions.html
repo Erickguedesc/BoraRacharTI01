@@ -55,10 +55,10 @@
     <!--FIM CABEÇALHO-->
 
     <main>
-        <section class="container vh-100">
+        <section class="container">
             <!--TITULO PAG-->
             <div class="d-flex justify-content-between align-items-center py-4">
-                <p class="titulo-top m-0">Divisão #1 - Gastos</p>
+                <p id="nomeDoGrupo" class="titulo-top m-0">Divisão #1 - Gastos</p>
                 <!-- ACIONA O MODAL PARA ABRIR GRÁFICO -->
                 <div class="d-flex justify-content-center py-4">
                     <button id="grafico" type="button" class="btn btn-outline-light" data-bs-toggle="modal"
@@ -91,7 +91,7 @@
                 <!--FIM BAIXAR COMANDA-->
 
                 <!--LISTA GASTOS-->
-                <div id="tabela-div">
+                <div id="tabela-div" class="table-responsive">
                     <table id="tabela" class="table">
                         <thead>
                             <tr>
