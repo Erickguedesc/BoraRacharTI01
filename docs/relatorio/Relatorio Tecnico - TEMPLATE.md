@@ -353,15 +353,16 @@ Posteriormente, já na construção do código utilizamos principalmente duas ID
 Dentro das IDEs de desenvolvimento escolhidas pela equipe, diferentes linguagens de programação, marcação e estilização precisaram ser usadas para que o projeto ficasse 100% funcional e responsivo. As principais linguagens usadas foram o HTML, que é uma linguagem de marcação; o JavaScript, que é uma das linguagens de programação mais conhecidas; e o CSS, linguagem utilizada na estilização do projeto. 
 
 > User Flow do projeto
-![imagem userflow](![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/8d1f0b97-f3b9-4448-84c8-4c26f19fbf85)
-)
+![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/bb8907a9-656a-44ae-9bf5-20d91b286190)
+
 
 ## Arquitetura da solução
 
 > **Diagrama de Arquitetura**:
 > 
-> ![diagrama de arquitetura](![Diagrama de Arquitetura corte](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/a7718317-ee90-4b7f-9ecd-e2655a8a61fe)
+> ![Diagrama de Arquitetura corte](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/a7718317-ee90-4b7f-9ecd-e2655a8a61fe)
 )
+> 
 O projeto conta com os seguintes módulos e tecnologias:
 - Navegador: Interface básica do sistema
   - Páginas Web: Conjunto de arquivos HTML, CSS, JavaScript e imagens que implementam as funcionalidades do sistema.
