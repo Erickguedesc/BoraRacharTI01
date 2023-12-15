@@ -355,32 +355,39 @@ Dentro das IDEs de desenvolvimento escolhidas pela equipe, diferentes linguagens
 ### Wireframes da versão final do projeto Bora Rachar
 
 > **Tela de Cadastro**
->
-> ![Tela de Cadastro](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/489308b5-4917-4c18-af0c-493e03290cbf)
->
-> **Tela de Login
->
-> ![Tela de Login](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/17aef91b-3433-473e-be63-76481321e191)
->
+
+ ![Tela de Cadastro](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/489308b5-4917-4c18-af0c-493e03290cbf)
+
+
+> **Tela de Login**
+
+ ![Tela de Login](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/17aef91b-3433-473e-be63-76481321e191)
+
+
 > **Tela de Grupos**
-> 
-> ![Tela de Grupos](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/db03ad5c-3381-487b-8edb-24119d9e7cdd)
->
+ 
+ ![Tela de Grupos](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/db03ad5c-3381-487b-8edb-24119d9e7cdd)
+
+
 > **Tela de Despesas do Grupo**
->
-> ![Tela de Despesas do Grupo](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/642fecdd-64d6-4a99-b605-e4693b414dbb)
->
+
+ ![Tela de Despesas do Grupo](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/642fecdd-64d6-4a99-b605-e4693b414dbb)
+
+
 > **Pop-up Gráfico da Comanda**
->
-> ![Pop-up Gráfico da Comanda](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/de142787-b8a1-4709-8b0c-bef71e2f8cf8)
->
+
+ ![Pop-up Gráfico da Comanda](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/de142787-b8a1-4709-8b0c-bef71e2f8cf8)
+
+
 > **Tela de Mapa**
->
-> ![Tela de Mapa](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/07770898-963c-4e7f-8a7d-1f90aff48789)
->
+
+ ![Tela de Mapa](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/07770898-963c-4e7f-8a7d-1f90aff48789)
+
+
 > **Tela de Feedbacks**
->
-> ![Tela de Feedbacks](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/97b54930-765a-4185-ae08-c0c3117246c7)
+
+ ![Tela de Feedbacks](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/97b54930-765a-4185-ae08-c0c3117246c7)
+
 
 
 ## Arquitetura da solução
