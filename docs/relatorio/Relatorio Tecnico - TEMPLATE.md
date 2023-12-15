@@ -345,14 +345,42 @@ Nesta seção vamos apresentar as ferramentas e tecnologias usadas pela equipe d
 
 ## Tecnologias Utilizadas
 
-Inicialmente, em nosso projeto utilizamos diversas ferramentas para o processo de criação dos protótipos interativos, para o gerenciamento do projeto de maneira remota e para a hospedagem do site. As ferramentas foram: Figma, para a criação do protótipo interativo; os sites Miro e Trello que foram usados para o gerenciamento do projeto; e o Vercel App para hospedagem do site. 
+Inicialmente, em nosso projeto utilizamos diversas ferramentas para o processo de criação dos protótipos interativos, para o gerenciamento do projeto de maneira remota e para a hospedagem do site. As ferramentas foram: Figma, para a criação do protótipo interativo; os sites Miro e Trello que foram usados para o gerenciamento do projeto; e o Vercel App para hospedagem da versão final do site. 
 
 Posteriormente, já na construção do código utilizamos principalmente duas IDEs de desenvolvimento: o Visual Studio Code, que é uma plataforma gratuita desenvolvida pela Microsoft que suporta várias linguagens de programação e possui diversas outras funcionalidades que nos auxiliaram no processo de desenvolvimento do código. A outra plataforma utilizada pela equipe foi o Replit, que é uma IDE online, que, assim como o Visual Studio Code, permite a criação de códigos em diferentes linguagens. No entanto, sua maior utilidade nesse momento de desenvolvimento foi a criação do JSON server usado como local de armazenamento das informações do projeto. 
 
-Dentro das IDEs de desenvolvimento escolhidas pela equipe, diferentes linguagens de programação, marcação e estilização precisaram ser usadas para que o projeto ficasse 100% funcional e responsivo. As principais linguagens usadas foram o HTML, que é uma linguagem de marcação; o JavaScript, que é uma das linguagens de programação mais conhecidas; e o CSS, linguagem utilizada na estilização do projeto. 
+Dentro das IDEs de desenvolvimento escolhidas pela equipe, diferentes linguagens de programação, marcação e estilização precisaram ser usadas para que o projeto ficasse 100% funcional e responsivo. As principais linguagens usadas foram o HTML, que é uma linguagem de marcação; o JavaScript, que é uma das linguagens de programação mais conhecidas; e o CSS, linguagem utilizada na estilização do projeto.
 
-> User Flow do projeto
-![image](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/bb8907a9-656a-44ae-9bf5-20d91b286190)
+
+### Wireframes da versão final do projeto Bora Rachar
+
+> **Tela de Cadastro**
+>
+> ![Tela de Cadastro](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/489308b5-4917-4c18-af0c-493e03290cbf)
+>
+> **Tela de Login
+>
+> ![Tela de Login](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/17aef91b-3433-473e-be63-76481321e191)
+>
+> **Tela de Grupos**
+> 
+> ![Tela de Grupos](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/db03ad5c-3381-487b-8edb-24119d9e7cdd)
+>
+> **Tela de Despesas do Grupo**
+>
+> ![Tela de Despesas do Grupo](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/642fecdd-64d6-4a99-b605-e4693b414dbb)
+>
+> **Pop-up Gráfico da Comanda**
+>
+> ![Pop-up Gráfico da Comanda](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/de142787-b8a1-4709-8b0c-bef71e2f8cf8)
+>
+> **Tela de Mapa**
+>
+> ![Tela de Mapa](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/07770898-963c-4e7f-8a7d-1f90aff48789)
+>
+> **Tela de Feedbacks**
+>
+> ![Tela de Feedbacks](https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2023-2-ti1-2401100-borarachar/assets/144631825/97b54930-765a-4185-ae08-c0c3117246c7)
 
 
 ## Arquitetura da solução
