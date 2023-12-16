@@ -1,4 +1,3 @@
-# Divulgação: Apresentação do Projeto
+Apresentação do Projeto
 
-Nesta pasta inclua arquivos de slides que foram produzidos para apresentações do projeto e de seus resultados.
-
+Esta pasta inclui os arquivos de slides que foram produzidos para apresentações do projeto e de seus resultados nas Sprints 1 e 4.
